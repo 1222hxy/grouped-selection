@@ -1,0 +1,59 @@
+\section{Independent directions and unequal row lengths}\label{sec:lines}
+Fix linearly independent vectors $v_1,\ldots,v_d$ in $\R^p$, $p\ge d$. The rows in group $i$ have predictors $s_{ij}v_i$ with $s_{ij}\ne0$. Put $h_{ij}=s_{ij}^2$, $z_{ij}=y_{ij}/s_{ij}$ and $\theta_i=v_i^\top\beta$. The vector $\theta$ ranges over $\R^d$. Each squared residual is $h_{ij}(z_{ij}-\theta_i)^2$, so training and evaluation reduce to grouped weighted means. Write $\mu_i,\sigma_i^2$ for the weighted mean and variance of $z$ and $w_i=(\sum_j h_{ij})\sigma_i^2/L^*$ for the residual shares.
+
+Allow any fixed deterministic least-squares tie rule using the design and the selected responses. Let $A_{d,\kappa}(n)$ be the supremum in~\eqref{eq:loss} for this model with repetition, under
+\begin{equation}\label{eq:cap}
+ \max_j h_{ij}\le\kappa\,N_i^{-1}\sum_j h_{ij}\qquad(1\le i\le d),\qquad \kappa\ge1 .
+\end{equation}
+There is no positive lower bound on the row lengths. When all $N_i$ are equal this is the usual bound on normalized leverage, since the diagonal of the projection onto the design column space is $h_{ij}/\sum_j h_{ij}$ within group $i$ and the average diagonal is $d/\sum_i N_i$.
+
+\begin{lem}[Omitted groups]\label{lem:omit}
+For the supremum over labels on any fixed finite design admitting positive residual, one may require every group to be represented whenever coverage is feasible. Transformed labels may be restricted to any interval of positive length.
+\end{lem}
+\begin{proof}
+Replace $z_{ij}$ by $c_i+\epsilon(z_{ij}-\mu_i)$. Every covering selection keeps the same relative excess. Choose each $c_i$ independently from $M$ equally spaced interior points, spacing $\Delta>0$, with $M$ larger than the number of possible incomplete selections. For each such selection fix an omitted group. Given the other centers, its prediction is independent of this center, so it is within $\Delta/3$ of the center with probability at most $1/M$. A union bound avoids all such events simultaneously. Thus incomplete selections have excess numerator bounded below by $\min_i(\sum_jh_{ij})\Delta^2/9$, while the optimal loss scales by $\epsilon^2$. Choose $\epsilon$ small enough in advance to fit the interval and exclude all incomplete selections.
+\end{proof}
+For $\kappa=1$ the grid proof now gives $A_{d,1}(n)=\A(n)$ exactly for any fixed independent directions. This includes regression with an intercept at $d$ affinely independent input types, by augmenting each input with a one.
+
+\begin{thm}[Within-group leverage]\label{thm:lines}
+For fixed $d\ge1$ and any sequence $1\le\kappa_n=o(n)$,
+\[
+ \lim_{n\to\infty}\frac{n A_{d,\kappa_n}(n)}{\kappa_n}=C_d .
+\]
+\end{thm}
+\begin{proof}
+Write $\kappa=\kappa_n$. We first give the lower bound in a form that will also apply to distinct selections. Fix $x_i>0$ and positive $w\in\D$. In group $i$ take transformed labels zero and one up to an adjustable separation, with row weights $1,\kappa$, respectively. For an ordinary frequency $p$ of the second type its weighted fraction is
+\[
+ \phi_\kappa(p)=\frac{\kappa p}{1+(\kappa-1)p}.
+\]
+Take $n>2\max_i x_i$ and set $p_0=x_i/n$, $q=\phi_\kappa(2p_0)/2=\gamma p_0$, where $\gamma=\kappa/[1+2(\kappa-1)p_0]$. Use $p=\phi_\kappa^{-1}(q)$, interpreted by rational approximation. Adjust each separation to realize the prescribed residual shares as in Proposition~\ref{prop:grid}. The cap holds even before taking limits.
+
+For a positive count $m$, set $\tau=\min(m/n,1/x_i)$. When $mp_0<1$, monotonicity and concavity give $\phi_\kappa(k/m)\ge\gamma\min(1/m,2p_0)$ for $k\ge1$. For $k=0$ the gap to $q$ is $q$. Consequently for all $k$,
+\begin{equation}\label{eq:linelow}
+ n\frac{(\phi_\kappa(k/m)-q)^2}{q(1-q)}
+ \ \ge\ \frac{\kappa\,g(x_i,\tau)}{1+(\kappa-2)x_i/n}.
+\end{equation}
+Indeed the unnormalized gap is at least $\gamma\min(p_0,1/m-p_0)$ when $mp_0<1$, and otherwise the right side is zero. By Lemma~\ref{lem:omit} we can impose coverage. There are only finitely many count patterns at each $n$, so rational approximation preserves the lower bound in the supremum. Since $\sum_i\tau_i\le1$, division by $\kappa$ and passage to the limit gives at least $\HH(x,w)$. Take the supremum using continuity on bounded boxes and Lemma~\ref{lem:fill}.
+
+\topic{Upper bound by a balanced pair}
+Within a nonconstant group normalize $h$ to have arithmetic mean one. This leaves the within-group fit unchanged. Retain the original $w_i$ for combining groups. If a transformed label equals $\mu$, simply repeat it. Otherwise decompose the uniform row law into a mixture of two-row laws $P$ each satisfying $\E_P h(z-\mu)=0$. Indeed the polytope of row probabilities satisfying this one extra linear equality has extreme points supported on at most two rows, since three positive masses admit a nonzero perturbation preserving both equalities.
+
+Let $\lambda_P$ be the mixture weights, $H_P=\E_P h$ and $V_P=\E_P[h(z-\mu)^2]/H_P$. Under the probability weights $\lambda_P H_P$, the average of $V_P$ is $\sigma^2$ and that of $H_P$ is $\sum\lambda_P H_P^2\ge1$. Thus for $0<\epsilon<1$ some pair satisfies
+\[
+ H_P>\epsilon,\qquad V_P\le\sigma^2(H_P-\epsilon)/(1-\epsilon),
+\]
+by averaging the difference, since every $V_P>0$.
+Order the two rows by $h_a\le h_b$, set $r=h_b/h_a$ and let $p$ be the ordinary probability of the second row in this pair. Selecting its fraction $u=k/m$ gives the squared error divided by $V_P$ equal to
+\begin{equation}\label{eq:pair}
+ \frac{(\phi_r(u)-\phi_r(p))^2}{\phi_r(p)(1-\phi_r(p))}
+ =\frac{r}{(1+(r-1)u)^2}\frac{(u-p)^2}{p(1-p)}.
+\end{equation}
+Choose $k$ nearest to $mp$. If $u>0$, then $u\ge p/2$, so
+$H_P r=h_b[1+(r-1)p]\le h_b[1+(r-1)u]^2$.
+If $u=0$ and $m\ge\kappa/(2\epsilon)$, then $p\le\epsilon/\kappa$ and $H_P-\epsilon\le h_a$. In both cases the error divided by $\sigma^2$ is at most
+\[
+ \frac{\kappa}{1-\epsilon}\frac{(u-p)^2}{p(1-p)}.
+\]
+This single pair works at every count above the threshold. Replace $p$ by $\min(p,1-p)$ in the nearest-integer cost. The compactness argument of Section~\ref{sec:grid} applies with minimum counts $\lceil\kappa/(2\epsilon)\rceil=o(n)$, because its perturbed shares are bounded away from zero. Thus the scaled limsup after division by $\kappa$ is at most $C_d/(1-\epsilon)$. Let $\epsilon\downarrow0$.
+\end{proof}
+If one imposes the stronger condition $\max_j h_{ij}/\min_j h_{ij}\le\kappa_n$, the same conclusion follows by sandwiching, since the lower construction already obeys it. For one direction, Borodow~\cite[Theorem 5 and Appendix D]{borodow} gives the fixed-$\kappa$ leading constant $\kappa/2$. Appendix~\ref{sec:scalar} evaluates the finite-budget value.

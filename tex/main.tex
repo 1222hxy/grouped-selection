@@ -1,0 +1,96 @@
+\newcommand{\DoNotLoadEpstopdf}{} % Figures are native TikZ. No EPS conversion.
+% Compile three times with pdfLaTeX. No shell escape or external data required.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=23pt,headsep=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tikz,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{132E48}
+\definecolor{sea}{HTML}{007974}
+\definecolor{rust}{HTML}{B94726}
+\definecolor{pale}{HTML}{EFF6F6}
+\usepackage[colorlinks,linkcolor=sea,citecolor=rust,urlcolor=sea,
+ pdftitle={Sharp constants for data selection in grouped least squares},
+ pdfauthor={Haokun Yang},bookmarksnumbered]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\small\sffamily DATA SELECTION\enspace / \enspace GROUPED LEAST SQUARES}
+\fancyhead[R]{\color{ink}\small\sffamily Preprint\enspace\textbullet\enspace January 2027}
+\fancyfoot[L]{\color{sea}\footnotesize\sffamily\leftmark}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+\renewcommand\sectionmark[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand\headrule{\hbox to\headwidth{\color{sea!35}\leaders\hrule height .5pt\hfill}}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\color{sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{4pt}
+\newtheoremstyle{paper}{8pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.55em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\renewcommand\proofname{\color{rust}\sffamily\bfseries Proof}
+\renewcommand\qedsymbol{\textcolor{sea}{\ensuremath{\blacksquare}}}
+\newcommand{\A}{A_d}
+\newcommand{\NR}{A_d^{\rm sub}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HH}{H_{\le}}
+\newcommand{\D}{\Delta_d}
+\newcommand{\al}{\alpha}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textcolor{rust}{\sffamily\bfseries #1.}\enspace}
+\renewcommand{\arraystretch}{1.14}
+\setlength\parindent{1.25em}
+\emergencystretch=1.2em
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{sea}\sffamily\bfseries RESEARCH PREPRINT\hfill JANUARY 2027}\par
+\vspace{4pt}\hrule height .65pt\relax\vspace{16pt}
+{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont\noindent
+Sharp constants for data selection\\ in grouped least squares\par}
+\vspace{7pt}
+\noindent{\sffamily\bfseries Haokun Yang}\quad{\small Beijing Normal-Hong Kong Baptist University}\par
+\noindent{\small\ttfamily w630034106@mail.bnbu.edu.cn}\par
+\vspace{12pt}
+\noindent\textcolor{sea}{\sffamily\bfseries Abstract.}\enspace
+A selector sees all responses and chooses exactly $n$ observations to train a least-squares predictor on $d$ groups. How much worse can its loss on the original data be than that of a fit using every row?
+We prove that the worst relative excess loss, with repetition allowed, is asymptotic to $C_d/n$ for every fixed $d$. We identify $C_d$ by a continuous allocation problem and solve it explicitly for $d\ge8$. The maximizing instance balances two adjacent numbers of groups receiving a rare observation. The resulting correction to $27d/128$ depends on $d$ modulo $16$.
+For fixed $d\ge8$ we compute the coefficient of $n^{-2}$. We also bound the remainder after the leading term above and below at order $(d/n)^2$ uniformly for $d\ge8$ and $n\ge100d$.
+Two extensions change the training data available to the selector. On independent lines where the maximum squared row length in each group is at most $\kappa$ times its mean, the constant becomes $\kappa C_d$. This also holds without replacement in the worst case over groups of size at least $n$. Both results allow $\kappa=o(n)$ under normalization by $\kappa$. We give an exact finite formula for scalar regression.
+\par\medskip
+\noindent{\footnotesize\sffamily\color{sea} Keywords\quad empirical risk minimization\enspace / \enspace experimental design\enspace / \enspace dependent rounding}
+\section{Introduction}
+Suppose eight schools each report thousands of scores. We can keep only $n$ records and will use the mean of the retained scores at each school to predict all its scores. The selector can inspect every score. Even then, a small number of unusual observations can make the choice difficult. Keeping one high score in a very small sample may shift its mean farther from the truth than leaving out all high scores.
+
+For example, suppose a fraction $61/(18n)$ of the scores in each school are ones and the others are zeros. Two plans tie in the limiting allocation problem. Split the budget equally across four schools, or across five, keeping one positive score per participating school. The difficult part is proving that allowing different frequencies, responses and school sizes cannot give a worse leading constant.
+
+\topic{Relation to previous work}
+Hanneke, Moran, Shlimovich and Yehudayoff~\cite{hmsy} studied data selection for empirical risk minimizers, including scalar mean estimation. Borodow~\cite[Theorem 11 and Appendix H]{borodow} studied the grouped model with repetition. For $d\ge2$ his bounds imply
+\[
+ \frac{27d}{128}\le\liminf_{n\to\infty}n\A(n)
+ \le\limsup_{n\to\infty}n\A(n)\le\frac{27d}{128}+\frac{13}{24}.
+\]
+We use his two-label reduction and the idea of a symmetric rare-label example. The new step in evaluating the constant is an upper bound for unequal frequencies, obtained by rounding a vector of inclusion probabilities in two different ways. The argument also leaves a quantified amount of budget available for groups with large frequencies.
+
+\begin{center}
+\setlength{\fboxsep}{8pt}\colorbox{pale}{\begin{minipage}{.91\linewidth}
+\small\color{ink}\sffamily
+\textbf{Eight groups at a glance}\hfill $\displaystyle C_8=1921/1098$\\[4pt]
+The earlier bounds give the interval $[1.6875,2.2292]$ after outward rounding. The first two terms of the worst relative excess are $1.749545/n+11.569324/n^2$ with coefficients rounded to six decimals.
+\end{minipage}}
+\end{center}
+\input{results}
+\input{reduction}
+\input{symmetric}
+\input{rounding}
+\input{rates}
+\input{lines}
+\input{subsets}
+\input{secant}
+\input{end}
+\end{document}

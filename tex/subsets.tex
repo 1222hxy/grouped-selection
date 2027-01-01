@@ -1,0 +1,63 @@
+\section{When rows cannot be repeated}\label{sec:sub}
+Training on a subset is different from training on a multiset. A label bracketing the mean may occur only once, so the reduction used for repeated selections cannot directly give the upper bound.
+\begin{thm}[Distinct indices]\label{thm:distinct}
+Fix $d\ge1$ and write $\kappa=\kappa_n$ for any sequence $1\le\kappa_n=o(n)$ in~\eqref{eq:cap}. Write $A^{\rm sub}_{d,\kappa}(n)$ for the worst relative excess when exactly $n$ distinct indices must be selected and every $N_i\ge n$. Then
+\[
+ \lim_{n\to\infty} \frac n\kappa A^{\rm sub}_{d,\kappa}(n)=C_d.
+\]
+The same limit holds for any prescribed sizes with $\min_i N_i/n\to\infty$. If the selector may choose between one and $n$ distinct rows, the same scaled limit holds over arbitrary nonempty group sizes. In particular these conclusions hold for ordinary group means at $\kappa=1$.
+\end{thm}
+\begin{proof}
+For the lower bound use~\eqref{eq:linelow}, which only requires total share at most one. For prescribed large sizes round each desired ordinary frequency to the nearest multiple of $1/N_i$. The change is $o(1/n)$. Since $p=\phi_\kappa^{-1}(\phi_\kappa(2x_i/n)/2)=x_i/[n+(\kappa-1)x_i]$, the corresponding $x_i=np/[1-(\kappa-1)p]$ change by $o(1)$ as well. Readjust the label separations and use Lemma~\ref{lem:omit}. The same argument even permits repetition in the lower bound. For the unrestricted sizes in the other assertions one can choose all $N_i$ equal and much larger than $n$.
+
+For the upper bound take any sequence approaching the scaled limsup and pass to subsequences so that $w_i\to\bar w_i$ and $N_i/n\to c_i\in[0,\infty]$. A group can be assumed always constant or always nonconstant. Constant groups have zero cost at positive counts. Normalize $h$ within each nonconstant group, retaining the original $w_i$, and suppress the group index. Define
+\[
+ u_j=\frac{h_j(z_j-\mu)}{\sigma\sqrt{\kappa n}},\qquad
+ \lambda=\frac nN,\qquad \epsilon=(\kappa/n)^{1/8}.
+\]
+Then $\sum u_j=0$ and $\lambda\sum u_j^2\le1$ because $h_j^2\le\kappa h_j$. Call $|u_j|>\epsilon$ tails and the other rows central. Reflect signs if needed so that $b=\lambda\sum_{\rm tails}u_j\ge0$. We have $b\le1/\epsilon$ and tail fraction $q\le1/(n\epsilon^2)$. For a selected subset $S$ the squared error in units of group variance times $n/\kappa$ is
+\begin{equation}\label{eq:subcost}
+ \left(\frac{\sum_{j\in S}u_j}{n^{-1}\sum_{j\in S}h_j}\right)^2 .
+\end{equation}
+
+\topic{Completing a small tail subset}
+Let $t_n=m/n\to t>0$ with $t<c=\lim N/n$. Fix any $k=O(\epsilon^{-2})$ distinct tail rows of sum $s$. We can complete to $m$ rows so that
+\begin{equation}\label{eq:completion}
+ \sum_{j\in S}u_j=s-t_n b+o(1),\qquad n^{-1}\sum_{j\in S}h_j=t_n+O(\kappa\epsilon^{-2}/n).
+\end{equation}
+Indeed there are enough central rows. Assign them the constant fractional inclusion $(m-k)/[N(1-q)]$. Preserve count, sum of $u$ and sum of $h$ by moving along a nonzero null vector on any four fractional entries until one becomes integral. When at most three remain, round while preserving count. The errors are at most $3\epsilon$ and $3\kappa$. The central means are $-b/[n(1-q)]$ and $1+O(\kappa q)$, respectively. This proves~\eqref{eq:completion}, since $b(q+k/n)=o(1)$ and $\kappa\epsilon^{-2}/n=o(1)$.
+
+\topic{A bound at any positive share}
+If $b>0$, let $0<u_1\le\cdots\le u_l$ be the positive tails. Put $P=\sum u_j$ over these tails and $B=\sum u_j^2/P\le1/b$, since $P\ge b/\lambda$. Consecutive subset sums have gaps at most $B$. In fact with $S_{j-1}=\sum_{a<j}u_a$ we have
+\[
+ B\ge u_j(P-S_{j-1})/P\ge u_j-S_{j-1}.
+\]
+Appending a new value joins the old subset sums with their translate, whose ranges overlap or have a gap at most $B$. Induction proves the claim. As $0\le t_n b\le P$ for $m\le N$, choose a sum $s$ nearest to $t_n b$. Its error is at most $\min(t_n b,1/(2b))$. Since $s\le2t_n b\le2/\epsilon$, at most $2/\epsilon^2$ rows are used. Combining with~\eqref{eq:completion} bounds~\eqref{eq:subcost} by
+\begin{equation}\label{eq:anyshare}
+ \min\{b^2,1/(4t_n^2 b^2)\}+o(1)\le 1/(2t_n)+o(1).
+\end{equation}
+For $b=0$ use only central rows. If $t=c>0$ is finite and $m\le N$, use a uniform subset instead. The expected omitted weight is $N-m=o(n)$, so with probability tending to one the selected weight exceeds $N/2$. Since $\sum u_j^2\le N/n=O(1)$, the expected squared sum of selected $u$ is
+$m(N-m)\sum u_j^2/[N(N-1)]=o(1)$
+by expanding the square using the one- and two-index inclusion probabilities. Markov's inequality therefore gives a subset with vanishing cost. This also handles exact selection for $d=1$, $c=1$. For $c>1$ use~\eqref{eq:anyshare} at $t=1$ and $C_1=1/2$.
+
+\topic{Approximating the first exact share}
+Take $\eta>0$. For each group with $c>0$ pass to a subsequence on which $b$ has a limit in $[0,\infty]$. If this limit is zero or infinite, \eqref{eq:anyshare} gives zero limiting cost at every fixed interior share. Use $x=0$ and $F_i(t)=0$ for these groups, for constant groups and for $c=0$.
+Otherwise $b$ stays bounded and bounded away from zero. The positive tails no larger than $(1+\eta)/b$ have sum at least
+\[
+ P-\frac b{1+\eta}\sum u_j^2\ \ge\ \frac{\eta b}{\lambda(1+\eta)}.
+\]
+Set $a'=\min\{\eta b/[\lambda(1+\eta)],(1+\eta)/(2b)\}$. Choose an eligible singleton of size at least $a'$ if possible. Otherwise take the first prefix reaching $a'$. The resulting sum $h$ belongs to $[a',(1+\eta)/b]$ and uses $O(1/\epsilon)$ rows. Extract positive finite limits $b_*,h_*$ and set $x=b_*/h_*$. Selecting this subset or no tails and completing centrally bounds the limiting cost at $0<t<c$ by
+\[
+ F_i(t)=\min\{b_*^2,(h_*/t-b_*)^2\}.
+\]
+Extend this function continuously to zero. Whenever $xt\le1$,
+$F_i(t)=b_*h_*g(x,t)\le(1+\eta)g(x,t)$.
+Also $F_i(t)\le F_i(0)$ everywhere.
+
+\topic{Allocating across groups}
+Take a trimmed optimizer of $\HH(x,\bar w)$ as in Lemma~\ref{lem:fill}. For exact selection with $d\ge2$ all $c_i\ge1$. If there is a zero share, give it all surplus. Its bound cannot increase. If all shares are positive with surplus, all products equal one. Give the surplus to the group $j$ from Lemma~\ref{lem:fill}, whose new share is at least $\bar w_j$. Use~\eqref{eq:anyshare} on this group and $F_i$ on the others, giving total cost at most $1/2$. In all cases the weighted bound is at most $(1+\eta)C_d$. To realize the allocation, first mix the final shares with a fixed fraction $\delta>0$ of the uniform vector, then round counts to sum to $n$ with errors below one. The limiting shares are strictly between zero and one. Send $n\to\infty$ before $\delta\downarrow0$, using continuity of the indicated bounds.
+
+For selection of at most $n$ rows, groups with $c_i=0$ can be taken in full at cost zero using $o(n)$ rows. If all $c_i=0$, this finishes the proof. For the other groups mix the relaxed shares with a small positive vector of total less than one and components strictly below $c_i$. Cap the resulting targets at $c_i$, take all rows for capped groups and round down elsewhere. The strict budget slack absorbs $o(n)$ changes for fixed mixing fraction. Capped groups cost zero. Upon sending the mixing fraction to zero, each uncapped bound is controlled by continuity at the original share. No surplus has to be spent. Finally send $\eta\downarrow0$. All subsequences used for any fixed $\eta$ preserve the initial limsup.
+\end{proof}
+
+The conclusions also hold with any positive integer bound on the number of uses per index by the same lower bound and the distinct-index upper bound. For exact budgets the size assumption in the theorem concerns a supremum over designs. It does not assert equality for every fixed size sequence. For instance $d=1$ and $N_1=n$ force zero excess without replacement.

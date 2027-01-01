@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by Haokun Yang and the archived version you used."
+type: software
+title: "Sharp constants for data selection in grouped least squares — preprint and reproducibility materials"
+authors:
+  - family-names: "Yang"
+    given-names: "Haokun"
+    affiliation: "Beijing Normal-Hong Kong Baptist University"
+    email: "w630034106@mail.bnbu.edu.cn"
+version: "1.0.0"
+date-released: 2027-01-01
+url: "https://github.com/1222hxy/grouped-selection/releases/tag/v1.0.0"
+preferred-citation:
+  type: unpublished
+  title: "Sharp constants for data selection in grouped least squares"
+  authors:
+    - family-names: "Yang"
+      given-names: "Haokun"
+  year: 2027
+  url: "https://github.com/1222hxy/grouped-selection/releases/tag/v1.0.0"

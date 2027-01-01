@@ -1,0 +1,76 @@
+\section{The equal-frequency problem}\label{sec:sym}
+Let $h_d(x)=\HH(x\one,\one/d)$, $S_d=\sup_{x\ge0} h_d(x)$ and
+\[
+ R(s)=[1-(s-1)_+^2]_+,\qquad G_r(x)=rR(r/x)\quad(x>0,\ 0\le r\le d).
+\]
+At a common frequency, equal weights are worst. Indeed the average cost of all cyclic shifts of an equal-weight optimum under arbitrary weights is its original cost. To evaluate that optimum, start at the baseline cost $x$. By Lemma~\ref{lem:fill} we need only consider zero shares and $u=xt\in[1/2,1]$. A positive share saves the fraction
+\[
+ f(u)=1-(1/u-1)^2,\qquad f'(u)=2(1-u)/u^3,\qquad f''(u)=(4u-6)/u^4.
+\]
+By concavity and monotonicity, for $r$ positive shares the best choice is $u=\min(1,x/r)$ equally on those groups, provided $r\le2x$. Infeasible $r$ have zero nominal saving. Hence
+\begin{equation}\label{eq:envelope}
+ h_d(x)=x\left(1-\frac1d\max_{0\le r\le d,\ r\in\Z}G_r(x)\right).
+\end{equation}
+As a function of real $r$, $G_r$ increases up to $4x/3$ and then decreases until it vanishes, apart from truncation at $d$. The integer restriction changes the worst frequency.
+
+\begin{center}
+\begin{tikzpicture}[x=4.65cm,y=4.5cm,font=\sffamily\footnotesize]
+\begin{scope}[shift={(-2.6,-1.25)}]
+\foreach \y in {1.3,1.5,1.7,1.9}{
+ \draw[sea!17] (2.6,\y)--(4.15,\y);
+ \node[left,ink] at (2.6,\y){\y};}
+\foreach \x in {2.6,3.0,3.4,3.8,4.1}{
+ \node[below,ink] at (\x,1.25){\x};}
+\draw[ink!50] (2.6,2.02)--(2.6,1.25)--(4.15,1.25);
+\begin{scope}
+\clip (2.6,1.25) rectangle (4.15,2.01);
+\draw[sea!80,dashed,thick] plot[domain=2.6:4,samples=90] (\x,{\x-4+8/\x}) --(4.15,2.075);
+\draw[rust!85,dashed,thick] plot[domain=2.6:4.15,samples=90] (\x,{\x-6.25+15.625/\x});
+\draw[ink,line width=1.4pt] plot[domain=2.6:2.64286] (\x,{\x-2.25+3.375/\x});
+\draw[ink,line width=1.4pt] plot[domain=2.64286:3.38889,samples=65] (\x,{\x-4+8/\x});
+\draw[ink,line width=1.4pt] plot[domain=3.38889:4.13636,samples=65] (\x,{\x-6.25+15.625/\x});
+\draw[ink,line width=1.4pt] plot[domain=4.13636:4.15] (\x,{\x-9+27/\x});
+\end{scope}
+\draw[ink!40,densely dotted] (3.38889,1.25)--(3.38889,1.74954);
+\fill[rust] (3.38889,1.74954) circle (2.3pt);
+\node[anchor=west,sea,fill=white,inner sep=1pt] at (3.90,1.855){$r=4$};
+\node[anchor=east,rust,fill=white,inner sep=1pt] at (2.87,1.845){$r=5$};
+\node[right,ink] at (4.16,1.25){$x$};
+\end{scope}
+\node[anchor=west,text width=5.55cm,align=left,font=\small] at (8.5cm,1.8cm)
+{\textcolor{sea}{\sffamily\bfseries Figure 1.\enspace Eight groups}\\[4pt]
+The dark curve is the smallest loss over all active counts $r$. The dashed lines continue the two competing branches. Their intersection at $x=61/18$ gives the largest loss, $1921/1098$.};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Locating the highest intersection}
+Set $a_0=1/2$, $a_1=4-2\sqrt2$, $B_0=0$, $B_1=a_1$, and, for $r\ge2$, set
+\[
+ a_r=\frac{3r^2+3r+1}{4r+2},\qquad B_r=2r^2-r^3/a_r .
+\]
+The first positive saving appears at $a_0$, and $G_2$ catches $G_1=1$ at $a_1$.
+For $r\ge2$ and $(r+1)/2\le x\le r$,
+\[
+ G_{r+1}(x)-G_r(x)=\frac{(4r+2)x-(3r^2+3r+1)}{x^2}.
+\]
+The sign changes at $a_r$ in this interval. To the left $G_{r+1}=0$, and to the right $G_r=r$ while $G_{r+1}$ is nondecreasing. The switches are strictly ordered. Thus $r$ is optimal from $a_{r-1}$ to $a_r$ for $1\le r<d$, followed by $d$ itself. On each such branch the loss is convex, being $x-2r^2/d+r^3/(dx)$ up to $r$ and $(1-r/d)x$ afterwards with matching slopes. It suffices to compare the endpoints $a_r-B_r/d$ for $0\le r<d$, since the loss vanishes at zero and for $x\ge d$.
+
+The value increases from endpoint $r-1$ to $r$ exactly when $d>D_r=(B_r-B_{r-1})/(a_r-a_{r-1})$. Direct substitution gives $1<D_1<2$ and $3<D_2<4$. For $m=r+1/2$ and $r\ge2$,
+\[
+ a_r=3m/4+1/(16m),\qquad B_r=2m^2/3-7/18+8/[9(12m^2+1)] .
+\]
+Consequently, for $r\ge3$,
+\[
+ D_r=\frac{16r}{9}+\frac{4r(3r^2-4)}{9(9r^4-3r^2+1)} .
+\]
+The correction lies strictly between zero and $1/9$, while the distance of $16r/9$ to any distinct integer is at least $1/9$. Including $r=1,2$, an increase is equivalent to $9d>16r$. The highest endpoint therefore has index $j=\lfloor(9d-1)/16\rfloor$ and $S_d=a_j-B_j/d$.
+
+For $d\ge8$ write $K=S_d$, $\al=27/128$, $m=j+1/2$ and $\beta=m-9d/16\in[-1/2,1/2)$. The identities above give
+\begin{equation}\label{eq:period}
+ K=\al d+\frac{7/18-2\beta^2/3}{d}+\frac1{16m}-\frac8{9d(12m^2+1)}.
+\end{equation}
+Thus the coefficient of $1/d$ in $K-\al d$ is $1/2-2\beta^2/3$ up to $O(1/d)$, with $\beta$ periodic modulo $16$. We will use the bounds
+\begin{equation}\label{eq:bounds}
+ \al d+0.31/d<K<\al d+0.52/d,\quad 1.749<K\le0.219d .
+\end{equation}
+Indeed $m\ge4$ and $1/10\le d/(16m)\le1/8$. For $d=8$ use $K=1921/1098$ directly. We now prove that no unequal configuration exceeds $K$.

@@ -1,0 +1,44 @@
+\appendix
+\section{The two-point estimate}\label{sec:secant}
+\begin{proof}[Proof of Lemma~\ref{lem:secant}]
+Only the case of values straddling $1+q$ needs work. Write them as $1+q-h$ and $1+q+g$ with $h,g>0$, $\ell=h+g$. Put
+\[
+ A=F(1+q)-F(1+q-h),\qquad B=F(1+q+g)-F(1+q).
+\]
+The probability of the larger value is $(\mu-1-q+h)/\ell$, which must be at most $A/(A+B)$ for the desired conclusion. Substituting the bound on $\mu$ shows it suffices that
+\[
+ T=\frac{hB-gA}{(A+B)\ell^2}\le L .
+\]
+Strictness in the hypothesis then gives strictness in the conclusion.
+
+Put $D=1-q^2$. For $h\le q$, set $y=h/\ell$. Cancellation gives
+\[
+ T=y(1-y)\left(\frac{2q}{D}+\frac{1-hg/D}{2q+g-h}\right).
+\]
+If $y\le1/2$ this is at most $(2q/D+1/(2q))/4$. Otherwise $2q+g-h\ge q/y$, using $h\le q$. Both bounds are dominated by the maximum on $[1/2,1]$ of
+\[
+ P_q(y)=y(1-y)\left(\frac{2q}{D}+\frac{y}{q}\right).
+\]
+This is convex in $q$, so only interval endpoints matter. Since $P_q''(y)\le-1/q$, the maximum is at most $P_q(z)+qP_q'(z)^2/2$ for any $z$ in the interval. Substitution gives the strict bounds in the third row.
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+$q$&$0.18$&$0.185$&$1/3$&$0.47$&$0.52$\\\midrule
+$z$&$0.655$&$0.655$&$0.63$&$0.60$&$0.59$\\
+Quadratic bound below&$0.907$&$0.887$&$0.616$&$0.596$&$0.620$\\
+$0.62/(4qD^2)$ below&$0.920$&$0.899$&$0.589$&$0.544$&$0.560$\\\bottomrule
+\end{tabular}
+\end{center}
+For $h>q$ the smaller value has $F=1$. With $z=q/(q+g)$, completing the square in $1/\ell$ gives
+\[
+ T=\frac{1-z^2}{D\ell}-\frac g{\ell^2}
+ \le\frac{z(1-z)(1+z)^2}{4qD^2}<\frac{0.62}{4qD^2}.
+\]
+Indeed $f(z)=z(1-z)(1+z)^2$ increases up to $1/2$ and has $f''\le-4$ on $[1/2,1]$, so use $f(0.64)+f'(0.64)^2/8<0.62$. The minimum of $q(1-q^2)^2$ on any of our intervals occurs at an endpoint. This proves the first three rows of Lemma~\ref{lem:secant}.
+
+In the last row $h\le q$. If $y\le1/2$ the direct bound above is below $0.80$. For $y\ge1/2$, use $2q+g-h=2q+(1-2y)\ell\ge0.54-0.36y$. Thus
+\[
+ T\le\frac{0.37}{4(1-0.185^2)}+\frac{y(1-y)}{0.54-0.36y}<0.90,
+\]
+since the second term is below $0.75$ by the negative discriminant of the resulting quadratic.
+\end{proof}

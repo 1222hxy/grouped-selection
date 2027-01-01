@@ -1,0 +1,87 @@
+\section{Finite budgets}\label{sec:rate}
+\subsection{A bound uniform in dimension}
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Use $K=C_d$ and $a=a_j$. In~\eqref{eq:grid} take the symmetric maximizer. Since $a<d$ and $a\ge K$,
+\begin{equation}\label{eq:lower}
+ \A(n)\ge K/(n-a)\ge K/n+K^2/n^2 .
+\end{equation}
+For the upper bound put $b=n-d$, $u=K/b$, $q=d/n$, $P=81u/4$. By~\eqref{eq:bounds} we have $u\le0.222q$, $P\le4.5q<1/2$.
+Write $p_i=x_i/n$ in the finite grid. For each group with $p_i\ge P$ reserve a real count $z_i=b/(9K)$. At any integer count $m\ge z_i$, rounding $mp_i$ to the nearest integer costs at most
+\[
+ \frac1{4m^2p_i(1-p_i)}\le\frac{81u^2}{4P(1-P)}=\frac{u}{1-P}
+\]
+in unscaled units of that group's variance.
+
+For the other groups apply Proposition~\ref{prop:reserve} with frequencies $bp_i$, using the remaining budget as an upper bound. Take a trimmed relaxed optimum and put $z_i=bt_i$, so $\sum_i z_i\le b$ including reservations. On these low-frequency groups the weighted sum of $g(bp_i,t_i)/b$ is at most $u$ times their total weight.
+Zero targets can use any positive count with only common labels. For a positive low-frequency target $z$, we have $1/2<pz\le1$. At any count $m\ge z$, taking one rare label gives
+\[
+ \frac{(1/m-p)^2}{p}\le \frac{(1/z-p)^2}{p}+p^3(m-z)^2
+ =\frac{g(bp,z/b)}b+p^3(m-z)^2 .
+\]
+Indeed the error decreases until $1/p$ and beyond this point $p-1/m\le p^2(m-z)$.
+
+Give each group $\max(1,\lceil z_i\rceil)$ rows. A reserved group or a zero target can absorb all remaining rows. If neither exists and $\sum z_i=b$, distribute the remaining rows one per group, so $0\le m_i-z_i\le2$. In the only remaining case, every group is exact at $z_i=1/p_i$ with surplus. As in Lemma~\ref{lem:fill}, choose $j$ with $w_j\le(z_j+b-\sum z_i)/b$ and send all excess to it. The final $m_j$ is at least $z_j+b-\sum z_i$ since the other groups round up by at most one. Nearest-integer rounding there costs at most $w_j/(2m_j)\le1/(2b)$ before division by $1-p_j$, using $g\le1/(2t)$. All other targets started at zero cost.
+
+In every case $\A(n)\le(u+4P^3)/(1-P)$. Subtract $K/n$ and use $q\le0.01$ to bound the difference by
+\[
+ \frac{uq+(K/n)P+4P^3}{1-P}
+ \le \frac{0.222+0.219\cdot4.5+4(4.5)^3/100}{1-0.045}\,q^2<6q^2.
+\]
+Equation~\eqref{eq:period} gives the joint limit.
+\end{proof}
+
+\subsection{The second term for fixed dimension}
+An inactive group receives no rare label, yet may need a row of its own. The two competing allocations have different numbers of inactive groups. To compare them at finite $n$ we shift the common frequency by order $1/n$.
+\begin{thm}[Second-order expansion]\label{thm:second}
+Fix $d\ge8$. For $r=j,j+1$ put
+\[
+ L_r(x)=x[1-rR(r/x)/d],\qquad
+ E_r=K-aL_r'(a)=\frac{2r^2}{d}\left(\frac ra-1\right),
+\]
+where $K=C_d$ and $a=a_j$. Define
+\[
+ \delta=d-j-1-\frac{E_j}{E_{j+1}-E_j},\qquad
+ T=(d-j-\delta)E_j=(d-j-1-\delta)E_{j+1}.
+\]
+Then, as $n\to\infty$,
+\begin{equation}\label{eq:second}
+ \A(n)=\frac K n+\frac{B_d^{\rm fin}}{n^2}+o_d(n^{-2}),
+ \qquad B_d^{\rm fin}=(a+\delta)K+T .
+\end{equation}
+\end{thm}
+\begin{proof}
+The two branches are strictly convex near their common maximum on the lower envelope. Their left and right slopes there satisfy $L'_j(a)>0>L'_{j+1}(a)$, so $E_j<K<E_{j+1}$.
+
+\topic{Lower bound}
+Write $\lambda=1-\delta/n$, $b_r=1-(d-r)/n$. Use equal weights and frequency $x=a/\lambda$ in~\eqref{eq:grid}. If $r$ groups have $xt_i>1/2$, their total share is at most $b_r$ since all counts are positive. Shorten any product above one to one and apply the concavity argument of Section~\ref{sec:sym}. Extending $L_r$ to all counts by the same formula, with $L_0(x)=x$, gives
+\[
+ n\A(n)\ge\frac1{1-x/n}\min_{0\le r\le d}\frac{L_r(b_r x)}{b_r}.
+\]
+Only $j,j+1$ can minimize for large $n$ since all other limiting values are strictly larger. For either count Taylor expansion gives
+\[
+ b_r^{-1}L_r(b_r x)=K+\frac{\delta K+(d-r-\delta)E_r}{n}+O_d(n^{-2}).
+\]
+The denominator correction adds $aK/n+O_d(n^{-2})$.
+
+\topic{Localization}
+Let $G_n(x,w)$ denote the inner minimum in~\eqref{eq:grid}. By density choose $x,w$ depending on $n$, with $x_i/n\in(0,1/2]$ rational and weights positive, so that
+\[
+ 0\le \A(n)-G_n(x,w)/n\le n^{-3}.
+\]
+Thus $G_n(x,w)\to K$ by Theorem~\ref{thm:core}. All $x_i\to a$ and $w_i\to1/d$. Indeed, along any convergent subsequence in the extended domain, the limit proof in Section~\ref{sec:grid} bounds the limsup by $H(\bar x,\bar w)$ after replacing infinities by zero. This must equal $K$. Uniqueness from Section~\ref{sec:round} excludes both divergence and any other limit.
+
+\topic{Upper bound}
+Let $y=\lambda x$ and take a trimmed relaxed optimum $t$ at $(y,w)$. Pass to a convergent subsequence with a fixed active set. Its limit is optimal at the symmetric instance by continuity and compactness. Each active coordinate stays bounded away from zero. At the limit no product can equal $1/2$, since deleting that share would leave unused budget while another active group could still improve, or all remaining groups would be exact. In the latter case the trimmed solution would have at most $\lfloor a\rfloor<j$ active groups, contradicting~\eqref{eq:envelope}. Strict concavity now implies $r=j$ or $j+1$, all active shares tending to $1/r$ and $1/2<a/r<1$. Thus $\sum t_i=1$ eventually.
+
+Give each inactive group one row. Round the active counts $(n-d+r)t_i$ to adjacent integers with their expectations unchanged and sum $n-d+r$. To do so move two fractional counts in opposite directions until one hits an integer, randomizing between endpoints as in Section~\ref{sec:round}. The active products remain in a smooth interval with bounded second derivatives. By Taylor's formula the first-order rounding errors cancel in expectation, leaving $O_d(n^{-2})$ in the scaled objective. Inactive terms equal $x_i$ at both zero and $1/n$. With $F_n(v)=\sum_iw_i g(y_i,vt_i)$, homogeneity and $n\A(n)\le G_n(x,w)+n^{-2}$ give
+\[
+ n\A(n)\le\sum_i\frac{w_i g(x_i,b_r t_i)}{1-x_i/n}+O_d(n^{-2})
+ =\big(1+a/n+o_d(n^{-1})\big)\lambda^{-1}F_n(b_r/\lambda)+O_d(n^{-2}).
+\]
+Here $F_n(1)\le K$ and $F_n'(1)\to-E_r$ by differentiating $g(a,v/r)=(r/v-a)^2/a$ near one on the active coordinates. Therefore
+\[
+ F_n(b_r/\lambda)\le K+(d-r-\delta)E_r/n+o_d(n^{-1})=K+T/n+o_d(n^{-1}).
+\]
+Every subsequence admits such a further subsequence. The additional $n^{-2}$ in the scaled bound is $o(n^{-1})$, so the upper bound matches the lower bound in~\eqref{eq:second}.
+\end{proof}
+For example $d=8$ gives $\delta=1471/549$ and $B_8^{\rm fin}=4649341/401868$. Since $E_j<K<E_{j+1}$, we have $(a+d-j-1)K<B_d^{\rm fin}<(a+d-j)K$. In particular $B_d^{\rm fin}/(dK)\to55/64$ as $d\to\infty$. This last statement concerns the coefficients in a fixed-dimension expansion.

@@ -1,0 +1,35 @@
+\clearpage
+\section{From real labels to a continuous allocation}\label{sec:grid}
+Write $\D^+(n)=\{t\in\D:nt_i\in\Z_{\ge1}\ \forall i\}$ and $w_i=N_i\sigma_i^2/L^*$. These weights measure the groups' contributions to the full residual. They are determined by the data.
+\begin{prop}[Finite grid]\label{prop:grid}
+For $n\ge d$,
+\begin{equation}\label{eq:grid}
+ n\A(n)=\max_{x\in[0,n/2]^d,\ w\in\D}
+ \min_{t\in\D^+(n)}\sum_i w_i\frac{g(x_i,t_i)}{1-x_i/n}.
+\end{equation}
+The same supremum holds with labels in $[0,1]$ and any prescribed positive rational group proportions, allowing their common sample size multiplier to vary.
+\end{prop}
+\begin{proof}
+Require each group to be represented for an upper bound. In one group, if the mean is available, repeat it and set $x_i=0$. Otherwise take the nearest labels on either side of the mean. Call them $a,b$ in the order for which $\mu=a+p(b-a)$ with $0<p\le1/2$. Averaging $(y-a)(y-b)\ge0$ gives $\sigma^2\ge(b-a)^2p(1-p)$, the reduction of~\cite[Lemma 26]{borodow}. Among $m$ selections take $k$ copies of $b$ with $k$ nearest to $mp$. For $x=np$, $t=m/n$, the normalized squared error times $n$ is at most
+\[
+ n\min_{0\le k\le m,\ k\in\Z}\frac{(k/m-p)^2}{p(1-p)}
+ =\frac{g(x,t)}{1-p}.
+\]
+This proves the upper bound including constant groups.
+
+For the reverse inequality take positive weights and rational $p_i=x_i/n\in(0,1/2]$. Realize these frequencies by clearing denominators in the prescribed proportions $\nu_i=N_i/\sum N_j$. Group $i$ has two labels $M$ and $M+\sqrt{w_i/(\nu_i p_i(1-p_i))}$, the latter with frequency $p_i$. Now $L^*/\sum N_i=1$. Every covering allocation gives the grid cost after optimizing $k$. Selecting only common labels has relative excess at most one. Choosing $M^2\min_i\nu_i>1$ excludes every incomplete selection. A common positive rescaling places the labels in $[0,1]$. For fixed $n$ the finite minimum is continuous on the compact domain in~\eqref{eq:grid}. Density gives the equality, including boundary points, and the maximum on this closed domain exists.
+\end{proof}
+
+\topic{Proof of the limit in Theorem~\ref{thm:core}}
+For every fixed $x,w$, the inner minimum in~\eqref{eq:grid} eventually dominates $H(x,w)$. Thus $\liminf n\A(n)\ge C_d$. The bounds $g(x,t)\le x$ and $g(x,t)\le1/(4xt^2)$ for $x,t>0$ give $g(x,t)\le1/(2t)$, so $1/2\le C_d\le d/2$ by taking all $x_i=1/2$ for the lower bound and equal shares for the upper bound.
+
+Along a subsequence realizing the limsup, choose maximizers in~\eqref{eq:grid} and pass to limits of all weights and all frequencies in $[0,\infty]$. Replace infinite limits by zero to obtain $\bar x$. Take an optimizer $t$ for $H(\bar x,\bar w)$ and move it to $(1-\delta)t+\delta\one/d$ for $0<\delta<1$. Round the corresponding counts down and add one to as many distinct coordinates as needed. Eventually all shares exceed $\delta/(2d)$. Diverging frequencies contribute $o(1)$ by the reciprocal bound and $1-x_i/n\ge1/2$. All other terms converge by continuity. Letting $\delta\downarrow0$ proves $\limsup n\A(n)\le C_d$.\hfill$\square$
+
+\subsection{Spending the last few shares}\label{sec:fill}
+Write $\HH(x,w)$ for the same minimum as $H$ with $\sum t_i\le1$ and $t_i\ge0$. This relaxation is useful because a group can be left at zero cost once it receives $1/x_i$.
+\begin{lem}\label{lem:fill}
+One has $\HH\le H\le\max\{\HH,1/2\}$. In particular $\sup_{x,w}\HH=C_d$.
+\end{lem}
+\begin{proof}
+In a relaxed optimizer set shares to zero if $w_i=0$ or $x_it_i\le1/2$, and shorten $x_it_i>1$ to equality. These changes cannot increase the objective. Give any surplus to a zero share, if available, using $g(x,t)\le x$. If all shares are positive and there is surplus, every $t_i=1/x_i$, since otherwise increasing one share slightly improves the objective. Put $T=\sum t_i$ and choose $j$ minimizing $w_i/t_i$. Then $w_j\le t_j/T\le t_j+1-T$. Giving the surplus to $j$ costs at most $1/2$ by $g(x,u)\le1/(2u)$. Finally $\HH\ge1/2$ at $x=\one/2$.
+\end{proof}

@@ -1,0 +1,120 @@
+\section{Why unequal frequencies cannot do worse}\label{sec:round}
+We prove a slightly stronger statement that will also pay for rounding the sample counts.
+\begin{prop}[Reserved budget]\label{prop:reserve}
+Let $d\ge8$ and $K=S_d$. Set aside any $h$ of the $d$ groups. For the remaining groups there are nonnegative shares of total at most $1-h/(9K)$ with cost at most $K$ times their total weight. When $h=0$, equality in $\HH(x,w)\le K$ requires $x=a_j\one$, $w=\one/d$.
+\end{prop}
+
+\subsection{A lottery over subsets}
+Ignore zero-weight groups by setting their frequencies to zero. Among the groups still under consideration, give zero to $x_i\le K$ and $1/x_i$ to $x_i>9K$. Their costs are at most $Kw_i$ each. Counting also the $h$ reserved groups, let $m$ groups have been removed and $r=d-m$ remain. The remaining budget is $B/K$ with $B\ge K-m/9$. Suppose $r>0$. Put $v_i=K/x_i\in[1/9,1)$ and $Y_i=w_ix_i$ on these $r$ groups.
+
+For a subset $I$ write $s=\sum_{i\in I}v_i/B$. Give its members $1/[x_i\max(1,s)]$ each and the others zero. For $s<2$ this saves $R(s)\sum_{i\in I}Y_i$ compared with all zero shares. With $F(s)=1/R(s)$ on $[0,2)$ it suffices to find a random subset such that
+\begin{equation}\label{eq:lottery}
+ \Pr(i\in I)=\lambda(1-v_i),\qquad s<2,\qquad \E F(s)\le\lambda .
+\end{equation}
+Indeed, if $M$ is the largest saving with this budget, then
+\[
+ \lambda\sum_i w_i(x_i-K)=\E\sum_{i\in I}Y_i\le M\E F(s)\le M\lambda .
+\]
+Thus some deterministic allocation suffices. Strictness in the expectation bound gives strictness in the cost bound because all remaining weights are positive.
+
+Start with the required inclusion probabilities $\pi_i$. While two coordinates are fractional, move these two along a line preserving $\sum v_i\pi_i$ to either endpoint in the unit cube, with probabilities giving zero expected displacement. This freezes at least one coordinate and keeps the marginals. Round the last fractional coordinate by its own probability. Conditional on the preceding moves, $s$ then takes at most two values, with mean $\sum v_i\pi_i/B$ from the initial vector and gap at most $\max v_i/B$.
+
+When $\sum\pi_i=k$ is integral, we can instead preserve both sums until only two coordinates are fractional. A nonzero direction exists on any three fractional coordinates by linear algebra. The last two sum to one, so we choose exactly one of them, preserving the marginals. Now $|I|=k$ and the gap is at most $(\max v_i-\min v_i)/B$.
+
+\begin{lem}[Two-point estimate]\label{lem:secant}
+Suppose $0\le s<2$ takes at most two values with mean $\mu$ and gap $\ell$ (zero for one value). For any row below,
+\[
+ \mu+L\ell^2\le1+q\quad\Longrightarrow\quad \E F(s)\le F(1+q).
+\]
+Strict inequality on the left implies strict inequality on the right.
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+$q$&Gap restriction&$L$\\\midrule
+$1/3$ or $0.47$&none&$5/8$\\
+$[0.18,0.52]$&none&$0.93$\\
+$[0.185,0.52]$&none&$0.90$\\
+$[0.18,0.185]$&$\ell\le0.18$&$0.90$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{lem}
+The proof is in Appendix~\ref{sec:secant}. All terminating decimals used in inequalities represent exact rationals.
+
+\subsection{First rounding and localization}
+Use the first procedure with $\lambda=9/8$, so $\pi_i=\lambda(1-v_i)\le1$. Let
+\[
+ V=\sum_i(v_i-1/2)^2,\qquad v_*=\max_i v_i,\qquad
+ D_m=\tfrac43[K-\al d+(\al-1/9)m].
+\]
+Since $\sum v_i(1-v_i)=r/4-V$, the conditional mean and gap satisfy
+\begin{equation}\label{eq:pass}
+ \frac43-\mu=\frac{4(B-\al r)/3+9V/8}{B}
+ \ge\frac{D_m+9V/8}{B},\qquad \ell\le v_*/B .
+\end{equation}
+We have $s\le4/3+(1-D_m)/B<2$. Indeed $B>1.63$ for $m\le1$, $B>1.19$ and $D_m>0.266$ for $2\le m\le5$, and $B,D_m>0.798$ for $m\ge6$, by~\eqref{eq:bounds}.
+
+If $m\ge1$, Cauchy--Schwarz applied to $v_*=1/2+(v_*-1/2)$ gives
+\[
+ \frac{v_*^2}{D_m+9V/8}\le\frac1{4D_m}+\frac89<\frac{8B}{5}.
+\]
+For the last inequality use the bounds just given for $m\ge2$. For $m=1$ use $B>1.78$, $D_m>0.133$ if $d\ge9$ and $B>1.63$, $D_m>0.21$ if $d=8$. Lemma~\ref{lem:secant} now gives $\E F(s)<F(4/3)=9/8$ conditionally and hence unconditionally. This proves the reservation claim for $h>0$, with the empty remainder immediate.
+
+Suppose $m=0$, so $B=K$. Unless the same argument gives strict improvement, we must have $(D_0+9V/8)K\le5v_*^2/8$. Equivalently,
+\[
+ V\le c v_*^2-E,\qquad c=\frac5{9K},\qquad E=\frac{32}{27}(K-\al d).
+\]
+Completing the square at a maximizing index gives
+\[
+ (1-c)\left(v_*-\frac1{2(1-c)}\right)^2+
+ \sum_{i\ne *}(v_i-1/2)^2\le U:=\frac{c}{4(1-c)}-E .
+\]
+Write $b=d^{-1}\sum v_i$. By looking at a nonmaximal index for the minimum (or any other index in a tie) and using weighted Cauchy--Schwarz for the mean, we get
+\begin{equation}\label{eq:near}
+ \min v_i\ge1/2-\sqrt U,\qquad
+ |b-1/2|\le\frac{c/[2(1-c)]+\sqrt{U(d+c/(1-c))}}d .
+\end{equation}
+Here $V<c<0.318$. The following bounds also control the largest inclusion probability in the next procedure through $J=1.515(K/d)(1-\min v_i)/[b(1-b)]$.
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+$d$&$K/d<$&$\min v_i>$&$|b-1/2|<$&$J<$\\\midrule
+$8$&$1.75/8$&$0.293$&$0.105$&$0.981$\\
+$9$&$1.939/9$&$0.270$&$0.101$&$0.994$\\
+$\ge10$&$0.2162$&$0.270$&$0.092$&$0.990$\\\bottomrule
+\end{tabular}
+\end{center}
+For the first two rows substitute $K=1921/1098,3881/2002$, respectively. For the third use $c<0.264$ and
+$dU\le (5/36)/(\al-5/90)-0.31\cdot32/27<0.527$.
+With $U$ replaced by $0.527/d$ and $c$ by $0.264$, the deviation bound decreases with $d$, so $d=10$ suffices.
+
+\subsection{Second rounding with a fixed cardinality}
+Take $x=K/b$. The table gives $a_3=37/14<x<0.56d$. Choose an integer $k$ maximizing $G_k(x)$. By the switch rule and the real maximum at $4x/3$, $4\le k<d$ and $a_{k-1}\le x\le a_k$. The formulas for the switches show that $k/a_k$ increases and $k/a_{k-1}$ decreases for $k\ge4$. Hence
+\[
+ q=k/x-1\in[4/a_4-1,4/a_3-1]\subset[0.18,0.515].
+\]
+By~\eqref{eq:envelope}, $x[1-kR(k/x)/d]\le K$, or
+\[
+ F(1+q)\le\lambda:=\frac{k}{d(1-b)}
+ =\frac{(1+q)K}{d b(1-b)} .
+\]
+Thus $\lambda>1$, $\pi_i=\lambda(1-v_i)\le J<1$ and $\sum\pi_i=k$. Use the fixed-cardinality procedure. For $W=\sum_i(v_i-b)^2\le V$, its conditional parameters satisfy
+\begin{equation}\label{eq:pass2}
+ \mu=1+q-\lambda W/K,\qquad
+ \ell^2\le(\max v_i-\min v_i)^2/K^2\le2W/K^2 .
+\end{equation}
+Indeed $\sum v_i(1-v_i)=d b(1-b)-W$. Also $s\le1.515+\sqrt{0.636}/1.749<2$.
+If $W=0$, \eqref{eq:lottery} holds. Otherwise $\mu+L\ell^2<1+q$ whenever $\lambda K/2>L$.
+
+For $d\ge9$ we have $\lambda K/2>K/2>0.93$, so Lemma~\ref{lem:secant} gives strict improvement. For $d=8$, $\lambda K/2\ge F(1.18)K/2>0.90$. This suffices if $q\ge0.185$ or $W\le0.045$, the latter giving $\ell\le\sqrt{0.09}/1.749<0.18$.
+
+\topic{The last interval for eight groups}
+If $q<0.185$ and $W>0.045$, then $k=4$ since $5/a_5-1>0.20$. We have $0.5159<b=K(1+q)/4<0.519$. Choose five groups instead, with $\lambda'=5/[8(1-b)]\in(1.29,1.31)$. The probabilities are feasible since $\min v_i>0.293$. Again $s<2$, now using $1.25(1+q)+\sqrt{0.636}/1.749<2$. The new mean satisfies
+\[
+ \mu'+\tfrac58\ell^2\le\tfrac54(1+q)
+ -\left(\frac{\lambda'}K-\frac{1.25}{K^2}\right)W
+ <1.48125-\left(\frac{1.29}{1.75}-\frac{1.25}{1.749^2}\right)0.045<1.47 .
+\]
+Thus $\E F(s)<F(1.47)<1.29<\lambda'$ by Lemma~\ref{lem:secant}.
+
+\topic{Equality and conclusion}
+When $h=0$ and all groups were removed initially, equality would require $x_i=K$ at every positive weight. No budget was spent on these groups, so giving one of them $1/K<1$ improves the cost. Otherwise equality requires $m=0$ and $W=0$. All frequencies then coincide and must equal $a_j$ by the unique maximum in Section~\ref{sec:sym}. Unequal weights would give a strict improvement by assigning the $j$ active shares to the $j$ largest weights, whose sum exceeds $j/d$. This proves Proposition~\ref{prop:reserve}. Lemma~\ref{lem:fill} and $K>1/2$ now imply~\eqref{eq:sharp} and the same uniqueness for $H$.\hfill$\square$

@@ -1,0 +1,49 @@
+\clearpage
+\section{Model and main results}\label{sec:model}
+Group $i$ contains $N_i\ge1$ labels $y_{ij}\in\R$ with mean $\mu_i$ and variance $\sigma_i^2$ computed with divisor $N_i$. For predictions $\theta\in\R^d$ let
+\[
+ L(\theta)=\sum_{i,j}(y_{ij}-\theta_i)^2,\qquad
+ L^*=L(\mu)=\sum_iN_i\sigma_i^2>0.
+\]
+The learner predicts by the selected mean in each represented group and by zero elsewhere. The selector sees all labels. For a sequence $S$ of $n$ row indices, write $\widehat\theta(S)$ for this fit and define
+\begin{equation}\label{eq:loss}
+ \A(n)=\sup_{\rm data}\min_{|S|=n}\frac{L(\widehat\theta(S))-L^*}{L^*},
+ \qquad
+ \frac{L(\theta)-L^*}{L^*}=\sum_i\frac{N_i}{L^*}(\theta_i-\mu_i)^2 .
+\end{equation}
+A repeated row counts once per occurrence. We take $n\ge d$. If $n<d$, large common translations of all labels force arbitrarily large loss on an omitted group.
+
+For $x,t\ge0$ put
+\[
+ g(x,t)=
+ \begin{cases}x,&xt\le1/2,\\
+ \dist(xt,\Z)^2/(xt^2),&xt>1/2.
+ \end{cases}
+\]
+Think of $x$ as $n$ times a rare-label frequency and $t$ as a group's share of the budget. Then $xt$ is the ideal number of rare labels in the selected sample. Let $\D$ be the probability simplex in $\R^d$ and set
+\begin{equation}\label{eq:constant}
+ H(x,w)=\min_{t\in\D}\sum_iw_i g(x_i,t_i),\qquad
+ C_d=\sup_{x\in[0,\infty)^d,\ w\in\D} H(x,w).
+\end{equation}
+\begin{thm}[Sharp constant]\label{thm:core}
+For each fixed $d\ge1$, $n\A(n)\to C_d$. For $d\ge8$ put
+\[
+ j=\left\lfloor\frac{9d-1}{16}\right\rfloor,\qquad a=\frac{3j^2+3j+1}{4j+2}.
+\]
+Then
+\begin{equation}\label{eq:sharp}
+ \boxed{\displaystyle C_d=H(a\one,\one/d)=a-\frac{2j^2}{d}+\frac{j^3}{da}.}
+\end{equation}
+\end{thm}
+\noindent
+In particular $C_8=1921/1098$. The proof of the limit is in Section~\ref{sec:grid}. Sections~\ref{sec:sym} and~\ref{sec:round} prove the formula. We give a self-contained analytic proof in the stated range and make no use of small-dimensional computer searches.
+\begin{thm}[Uniform remainder]\label{thm:rate}
+For $d\ge8$ and $n\ge100d$,
+\[
+ \left(\frac{27}{128}\right)^2\frac{d^2}{n^2}
+ \ \le\ \A(n)-\frac{C_d}{n}\ \le\ 6\frac{d^2}{n^2}.
+\]
+Thus if $d\to\infty$ and $d/n\to0$, then $(n/d)\A(n)\to27/128$.
+\end{thm}
+\noindent
+Section~\ref{sec:rate} proves this estimate and computes the next coefficient for each fixed $d\ge8$ in Theorem~\ref{thm:second}. Section~\ref{sec:lines} allows different row lengths on independent lines. Section~\ref{sec:sub} treats the same model when row indices must be distinct.

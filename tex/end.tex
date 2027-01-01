@@ -1,0 +1,75 @@
+\section{An exact finite result in one dimension}\label{sec:scalar}
+\begin{thm}[Scalar regression]\label{thm:scalar}
+For one predictor, no intercept, scalar responses and selection with repetition, under~\eqref{eq:cap} one has, for all $n\ge1$,
+\[
+ \boxed{\displaystyle A_{1,\kappa}(n)=
+ \frac{2\kappa}{2n-1+\sqrt{(2n-1)^2+4\kappa(\kappa-1)}}.}
+\]
+Zero predictor entries are allowed if at least one entry is nonzero. At $\kappa=1$ this reduces to the scalar mean value $1/(2n-1)$ from~\cite[Theorem 1]{hmsy}.
+\end{thm}
+\begin{proof}
+Discard zero predictors for the upper bound. This increases the average squared predictor and removes an unavoidable nonnegative residual. If the remaining data are fitted exactly, one nonzero row repeated suffices.
+
+Write $t=n-1$ and define
+\[
+ U(s)=\frac{2s(1+ts)}{1+(2t+1)s}\quad(0\le s\le1),\qquad f=U^{-1}.
+\]
+The function $U$ fixes zero and one and has $U''(s)=-4(t+1)/(1+(2t+1)s)^3$ and $U'(1)>0$. Thus $f$ is increasing, convex and $f(M)\le M$.
+
+Consider two rows with squared predictors in ratio $s:1$ where $0<s\le1$. Let $p$ be the ordinary probability of the second row and $M=s+(1-s)p$ the ratio of the mean to the maximum squared predictor. The target weighted fraction is $q=p/M$ and the selectable fractions are $q_i=i/[ns+i(1-s)]$ for $0\le i\le n$. We claim
+\begin{equation}\label{eq:one}
+ D=\frac{\min_i(q_i-q)^2}{q(1-q)}\le\frac1{1+2t f(M)}\qquad(0<p<1).
+\end{equation}
+On any gap $[a,b]$ of width $\Delta$, the normalized error increases up to the midpoint and decreases thereafter by differentiation. The peak is
+$\Delta^2/[(a+b)(2-a-b)]\le\Delta/(2-\Delta)$
+because $\Delta\le a+b\le2-\Delta$. This proves~\eqref{eq:one} for $s=1$.
+
+For a gap $[q_i,q_{i+1}]$ with $i\ge1$,
+\[
+ \Delta=\frac{ns}{[ns+i(1-s)][ns+(i+1)(1-s)]}\le\frac1{1+tM}.
+\]
+Indeed $p\le(i+1)/n$. Replacing $M$ by $s+(1-s)(i+1)/n$, the difference between the denominator and $ns(1+tM)$ becomes
+$(1-s)\{s[n(i-1)+i+1]+i(i+1)(1-s)\}\ge0$.
+Apply the midpoint bound and $f(M)\le M$.
+
+In the first gap $q_1=1/(1+ts)$. Its midpoint corresponds to $p=s/[1+(2t+1)s]$ and $M=U(s)$. On the left half, $f(M)\le s$, so the midpoint bound proves~\eqref{eq:one}. On the right half fix $M$ and use $s\le f(M)<M$. Direct substitution gives
+\[
+ D=\frac{s}{(M-s)(1-M)}
+ \left(1-\frac{nM}{1+ts}\right)^2 .
+\]
+The parenthesis is nonnegative since $p\le1/n$. Both factors are nondecreasing as $s$ increases to $f(M)$. At that endpoint the target is precisely the midpoint, proving~\eqref{eq:one}.
+
+For a general group use the pair decomposition of Theorem~\ref{thm:lines}, unless the mean is observed and the error is zero. Write $B$ for its optimal relative excess. Every pair has the same target mean and mean-to-maximum ratio at least $H_P/\kappa$. Hence
+\[
+ B\sigma^2[1+2t f(H_P/\kappa)]\le V_P .
+\]
+Average with weights $\lambda_P H_P$ and use convexity and monotonicity of $f$. This yields $B\le1/[1+2t f(1/\kappa)]$. Equality in the supremum follows by taking the first-gap midpoint at $s=f(1/\kappa)$ with transformed labels zero and one, approximating $p$ by rationals from above to respect the cap. Substitution shows the bound $\rho$ solves $(\kappa-1)\rho^2+(2n-1)\rho-\kappa=0$, as claimed.
+\end{proof}
+
+\clearpage
+\section*{Scope and verification}
+\markboth{Scope and references}{}
+The proofs for independent directions use the ability to fit all represented group means simultaneously. They leave general dependent designs open. For distinct indices, the exact-budget case with arbitrary group capacities is also left open. The explicit formula in Theorem~\ref{thm:core} is stated for $d\ge8$. The variational limit applies to every positive dimension.
+
+\topic{Lean 4 verification}
+The version 4 archive for the indicator model records 14 compiled files and 124 axiom reports. Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur, with no admitted proofs. The entries \texttt{minimax\_limit} and \texttt{main\_theorem} establish the fixed-dimension limit and the formula for $d\ge8$. The entry \texttt{extreme\_unique} gives uniqueness in the continuous model. The entries \texttt{second\_lower} and \texttt{uniform\_lower\_mem} give lower bounds. The full expansion in \texttt{sample\_limit} concerns a specified binary count model. The entry \texttt{coeff\_eight} checks the constants, and \texttt{stable\_choice} produces a plan with one of two adjacent active counts under convergence to the symmetric point.
+
+\topic{Scope of the checks}
+The Python checks use rational arithmetic and finite enumeration, with numerical tests for scalar regression. The general second-order upper bound, the uniform finite-budget upper bound, budget reservation, $\kappa$-bounded independent lines, sampling without replacement and the scalar finite formula remain analytic arguments outside the Lean archive.
+
+\topic{AI-assisted research disclosure}
+OpenAI tools assisted with derivations, formalization, code, literature searches and writing. This preprint awaits independent peer review. No claim of priority is made.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{borodow}
+E. Borodow.
+\href{https://arxiv.org/abs/2611.28169v2}{The Value of Labels in Data Selection for Least Squares}.
+arXiv:2611.28169v2, 2026.
+\bibitem{hmsy}
+S. Hanneke, S. Moran, A. Shlimovich and A. Yehudayoff.
+\href{https://proceedings.mlr.press/v291/hanneke25a.html}{Data Selection for ERMs}.
+\emph{Proceedings of the 38th Conference on Learning Theory}, PMLR 291, 2634--2665, 2025.
+\end{thebibliography}
+\endgroup
