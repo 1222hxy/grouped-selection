@@ -22,7 +22,7 @@
 
 ![Grouped Least-Squares Data Selection Highlights](assets/grouped-selection-highlights.png)
 
-*Programmatically generated from exact rational formulas and DP witnesses: (A) eight-group minimax envelope and exact peak inside Borodow's prior interval; (B) exact mod-16 periodicity of $d(C_d - 27d/128)$; (C) second-order convergence at $d = 8$.*
+*Programmatically generated from exact rational formulas and DP witnesses: (A) eight-group minimax envelope and exact peak inside Borodow's prior interval; (B) the approach of $d(C_d - 27d/128)$ to a mod-16 pattern; (C) second-order convergence at $d = 8$.*
 
 ## Overview
 
@@ -38,7 +38,9 @@ $$
 
 ### Headline Results
 
-- **Exact leading constant & uniqueness ($d \ge 8$):** Unequal group frequencies, unequal sizes, and arbitrary real labels cannot exceed the symmetric worst case; the continuous maximizing parameters are unique ($x_i = a$, $w_i = 1/d$). The correction to $27d/128$ is periodic in $d\ \mathrm{mod}\ 16$.
+- **Exact leading constant & uniqueness ($d \ge 8$):** Unequal group frequencies, unequal sizes, and arbitrary real labels cannot exceed the symmetric worst case; the continuous maximizing parameters are unique ($x_i = a$, $w_i = 1/d$). The leading coefficient of the correction depends on $d\bmod 16$. With $\beta_d=j+1/2-9d/16$, we have
+  $d(C_d-27d/128)=\frac12-\frac23\beta_d^2+O(d^{-1}).$
+  The term $\frac12-\frac23\beta_d^2$ has period 16. The exact left-hand side differs at $d=8$ and $d=24$, where it equals $545/1098$ and $4919/9846$, respectively.
 - **Second-order expansion (fixed $d \ge 8$):** For eight groups,
   $$A_8(n) = \frac{1921}{1098\,n} + \frac{4649341}{401868\,n^2} + o(n^{-2}) \approx \frac{1.749545}{n} + \frac{11.569324}{n^2} + o(n^{-2}).$$
 - **Uniform finite-budget remainder ($d \ge 8,\ n \ge 100d$):**
