@@ -1,0 +1,389 @@
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Base Source SHA256 f772e33874274b7a5c2a4bbc195e9e8e59d27250debf884d46a523d6224cdafe
+'GroupedSelection.common_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.four_common_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.symmetric_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.two_plans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.four_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.full_data_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.frequency_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.finite_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.finite_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.four_exact_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.four_finite_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.round_bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.quadratic_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.first_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.round_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.round_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.period_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.selection_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.choose_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.different_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.general_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.nearest_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.fill_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.full_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.full_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.closest_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.g_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.paper_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.paper_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.one_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.sse_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.two_label_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.reduce_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.grid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.raw_group_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.raw_grid_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Base Exit: 0 Seconds: 115.34
+EightGroups Source SHA256 103feb7bba618be67167f7ab88cd070517f8ed8c0373cd890a4cf15547c2ee22
+'GroupedSelection.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.round_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.mid_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.erased_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.eight_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.second_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.middle_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.different_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.general_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.full_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.paper_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.paper_max_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightGroups Exit: 0 Seconds: 93.63
+Asymptotics Source SHA256 b187eda8831a68b326447d23568ba96bd9edcf612acddc9a799b661ce89d37cb
+'GroupedSelection.g_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.bounded_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.high_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.make_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.best_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.raw_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.raw_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.upper_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.raw_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.raw_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.lower_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.limit_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.limit_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.limit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Asymptotics Exit: 0 Seconds: 21.92
+Minimax Source SHA256 0fdc6875b05453dcb35ce3c59ec0d78609e7333fce4c332e86d500f9f8194b5a
+'GroupedSelection.supInf_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.continuous_supInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.data_supInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.minimax_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Minimax Exit: 0 Seconds: 3.78
+Second Source SHA256 2efda15d40faf51c6441963028155618b59986ff400ced139422f5db0a3a8740
+'GroupedSelection.freq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.coeff_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.absorb_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.all_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.active_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.discrete_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.shifted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.shifted_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Second Exit: 0 Seconds: 8.57
+Witness Source SHA256 4d85cc4413123e96d265812c5572bcd92585950f59c768eed2c7ac9cde440732
+'GroupedSelection.rational_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.rational_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.covered_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.raw_second_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.curve_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.second_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.candidate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.candidate_le_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.uniform_lower_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Witness Exit: 0 Seconds: 7.73
+IntegerPlan Source SHA256 9667cbf2ebf5d291eba793842a85df333af71d8d2f76b2e5743d20d86178b7d7
+'GroupedSelection.round_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntegerPlan Exit: 0 Seconds: 5.35
+SharpExample Source SHA256 a27706fe1d70d6c9e299457d5d56b25357e607467c6e726a7e816fac94b95af2
+'GroupedSelection.integer_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.sharp_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.sample_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.ratio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.sample_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpExample Exit: 0 Seconds: 7.47
+Strict Source SHA256 8597e385aa438dfa9a63583b1179bebf5f005e94befe8cd0caa8be85b51f2f07
+'GroupedSelection.strict_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_pick_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strong_lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strict Exit: 0 Seconds: 13.46
+Bands Source SHA256 7c20b9d3c9c71e0cf8a06edc528e3213665836f619ebbb759abb8eb11add0412
+'GroupedSelection.strict_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.weak_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.all_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bands Exit: 0 Seconds: 49.97
+StrongPlan Source SHA256 5f245e8c0e7d0bc736c27f56a5b14b1c6bf76b9ba3eed9d5cd43c03944a6b322
+'GroupedSelection.strict_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_eight_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+StrongPlan Exit: 0 Seconds: 15.05
+UniquePeak Source SHA256 dacb98772832b8848ddceb8cf52e4dd8e5e16f259c422f581b2548aab633e882
+'GroupedSelection.strict_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.strict_find' depends on axioms: [propext, Classical.choice, Quot.sound]
+UniquePeak Exit: 0 Seconds: 11.35
+Uniqueness Source SHA256 26c71eec12b1d9b5e108b7b3d9a004ee417a20e1b706e38ef05f6a3cdf144451
+'GroupedSelection.extreme_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.extreme_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.extreme_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.extreme_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uniqueness Exit: 0 Seconds: 9.19
+Stable Source SHA256 8e8491e480211d2999446013e07902a5658065979c0c079d847ca55ae57e9512
+'GroupedSelection.plain_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.subset_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.symmetric_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.freq_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.stable_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stable Exit: 0 Seconds: 5.65
+Localization Source SHA256 fd55e4331d6effba5c0c53a18162f28a3649bef509f221123ef0f1c54d3840d7
+'GroupedSelection.zero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.coordinate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.choose_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.bounded_over_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.test_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.positive_to_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.localize_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Localization Exit: 0 Seconds: 6.25
+RoundingLimit Source SHA256 b05f45555b9b654695491eb12fe0fb45e935acde7eb37551290319a1e79baf0c
+'GroupedSelection.active_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.passive_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.small_times_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.base_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.share_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.offset_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.round_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.residual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.aggregate_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RoundingLimit Exit: 0 Seconds: 8.0
+GlobalSecond Source SHA256 fc3fd2e702c30fb15533cede4e3e19f9cbc8cfb526681bde930c6bf4e3136ee0
+'GroupedSelection.tied_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.fixed_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.frequent_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.grid_second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.second_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.second_order_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalSecond Exit: 0 Seconds: 4.86
+Reserved Source SHA256 c0a8b3106d7343ec92bf46f2b3f2390ff066e329748708460f154eb23ae2096e
+'GroupedSelection.reserved_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.reserved_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.full_reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.round_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserved Exit: 0 Seconds: 6.63
+Price Source SHA256 bcc38622c91147fa68d01af742416168534344b5111b8d739e00494ade22eb44
+'GroupedSelection.safe_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.safe_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.safe_reserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Price Exit: 0 Seconds: 9.64
+Uniform Source SHA256 67fb2eb11b69c5c1fcb1d101e1ff2a49c27ddb23824bc119dfd176f16a8706d6
+'GroupedSelection.safe_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.low_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.high_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.uniform_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.rate_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.uniform_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uniform Exit: 0 Seconds: 9.08
+Joint Source SHA256 6e27d9b73ea2ee014cf330393dca1312fed0dac228e98dada0079992e8ca6e82
+'GroupedSelection.candidate_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.joint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.joint_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.correction_not_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint Exit: 0 Seconds: 6.25
+Total seconds: 419.33
+PASS - verified 21 files and 165 axiom lists
+
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+WeightedRows Source SHA256 2528339219cde55818a42e7645a9f0a50f6fef27de77eeb097635d12beb56205
+'GroupedSelection.mr_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.mr_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.two_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.two_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.linear_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.balanced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeightedRows Exit: 0 Seconds: 5.61
+PairLaw Source SHA256 8feef3c00385f9f9b925e92738f866c21971921228613841a8511506179c983e
+'GroupedSelection.pair_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.pair_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLaw Exit: 0 Seconds: 5.86
+ScalarGap Source SHA256 6f3524b66312fa686a2c1f4fd36c88d83d2c3746d6e5f1a574ee467707026d5a
+'GroupedSelection.tangent_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.support_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.gap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.gap_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.first_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.slot_heavyFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.slot_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.heavyFrac_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.scalar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarGap Exit: 0 Seconds: 13.13
+ScalarUpper Source SHA256 f03e439967e280da44585267c0e2eb39b648619d3a0d61f405649304f471c0e2
+'GroupedSelection.scalar_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.support_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.scalar_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarUpper Exit: 0 Seconds: 10.49
+BinaryRows Source SHA256 9515d0112a38721e18a84b74e43866973dd0d8a966adc45bd3cd175c296cbfd5
+'GroupedSelection.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.sum_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.binary_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+BinaryRows Exit: 0 Seconds: 5.86
+ScalarExact Source SHA256 c372da470bd0ca67231c2ef2fc4bf26602f49a5e73b21967c5d20f6b59337e32
+'GroupedSelection.rational_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.risk_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.first_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.scalar_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.scalar_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarExact Exit: 0 Seconds: 6.31
+LeveragePair Source SHA256 d060da6ecc238957de62ad6782c4f1c1a6777fca7f14c98c4428e9f4c2019208
+'GroupedSelection.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.grid_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.pair_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.leverage_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeveragePair Exit: 0 Seconds: 10.0
+FloorTransfer Source SHA256 2d6221933823f47bf07370fc10fb056f8e0904b653499a4f521e2682848c5087
+'GroupedSelection.floor_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FloorTransfer Exit: 0 Seconds: 6.26
+Models Source SHA256 c20d2278ddbc4a48a78a7b7fe4dd9d19102eca6dc81d2b4ab73716349202d8df
+'GroupedSelection.pick_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.pick_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.pick_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Models Exit: 0 Seconds: 3.87
+LowerRows Source SHA256 6408511948a404187c3655ef84aa0b97a883f019a5d28ac7437f1356d3fb9f5d
+'GroupedSelection.effective_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.risk_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.lower_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+LowerRows Exit: 0 Seconds: 14.36
+LowerLimit Source SHA256 ee16d0c043e5136c3cd3878f409eb6cdb5e8b6e45027bc948847f8e016b0d482
+'GroupedSelection.line_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.asymptotic_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.common_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.free_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+LowerLimit Exit: 0 Seconds: 6.29
+Repeated Source SHA256 5a37f5093963954789534ac53a5b964f460ad3e4e0bfad63772a5c8b33075e60
+'GroupedSelection.continuum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.pick_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.small_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.repeat_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.leverage_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Repeated Exit: 0 Seconds: 7.18
+Central Source SHA256 31816fec397a2aa2971eee1b25f73e28e3e6171469b1ac7bf1e0b97a549dbc82
+'GroupedSelection.center_improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.central_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.complete_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Central Exit: 0 Seconds: 6.28
+TailGap Source SHA256 bce2fd3a3139022a14807022a920b8593144ceb3a84dd4d27c87b220b1b529f4
+'GroupedSelection.sum_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.tail_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.tail_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+TailGap Exit: 0 Seconds: 6.68
+TailStats Source SHA256 101385088dde96ab15a21535d89e99b75c35ee5294403dfe2f1825c661d79d61
+'GroupedSelection.make_stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.cp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.bp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.tb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.ss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.pl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.db' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.tail_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+TailStats Exit: 0 Seconds: 5.2
+CompleteSubset Source SHA256 1a1c8297c0ed56d3c83d6ad135fc60b7afee522b643dbfb1b2f11afdb10e0d44
+'GroupedSelection.stats_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Stats.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+CompleteSubset Exit: 0 Seconds: 13.83
+Profiles Source SHA256 9ff70a59e2d632eb569ee197be18088c8281da42967d0b7dd1e071c05ed92d3f
+'GroupedSelection.Offers.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Offers.use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.zero_offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.profile_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Profiles Exit: 0 Seconds: 6.52
+Modes Source SHA256 b06f7269d3baa1e2e2dc784d032bb1ded74a31f9ad4ed3bb2632d9d91ed1cd7c
+'GroupedSelection.mode_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.mode_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.make_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.charge_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.positive_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Modes Exit: 0 Seconds: 8.0
+ProfileLimit Source SHA256 a227b94ee8bfb7ba02fb0bb727b7522a77cfbf47cc91dbdd064a170720d67b0a
+'GroupedSelection.nonneg_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.penalty_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.offer_capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.scalar_profile_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ProfileLimit Exit: 0 Seconds: 4.55
+CompactProfiles Source SHA256 8d80b4fd4a253790a2a3055dd27302d6100e18a7c8089d4315259773943a9e50
+'GroupedSelection.round_proportions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.compact_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+CompactProfiles Exit: 0 Seconds: 4.14
+Barrier Source SHA256 7c911e5a93091780e792fffa105c26dfe249e82c51ab4ff11144d2a84975379d
+'GroupedSelection.Barrier.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.barrier_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Barrier Exit: 0 Seconds: 4.74
+Distinct Source SHA256 d589fa37eb3c2bc836ed825e5b572a36ed389756e6e896a9cae74473bfc37795
+'GroupedSelection.subset_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.distinct_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.at_most_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.prescribed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Distinct Exit: 0 Seconds: 4.78
+Regression Source SHA256 5e6cd63ccd02ec6125e0639e9ede92d74b87f1073ec7eb37fc888ded0cae2655
+'GroupedSelection.Block.make_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Block.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Block.training' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Block.ep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Block.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Regression Exit: 0 Seconds: 9.15
+Avoid Source SHA256 ecf87b93aed55ff0ba34d7705997c028b4c759cb4e8e089d4b03780241bd0dd0
+'GroupedSelection.avoid_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Avoid Exit: 0 Seconds: 4.17
+Realize Source SHA256 5aa83c1148655690906c6bc591f0d96d768fa945b76d4d723df5f1aac6e2f2d0
+'GroupedSelection.Rows.raw_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Rows.raw_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.Rows.raw_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Realize Exit: 0 Seconds: 4.17
+ScalarRegression Source SHA256 6c51ea8fe7879c8b76ccde100f78e18ae5961c2d4204a61babeb9cd12ff10752
+'GroupedSelection.counted_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.scalar_regression_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScalarRegression Exit: 0 Seconds: 4.15
+RawLines Source SHA256 fa13c2e82d6c361a8ae258de0b93eccdeea72b22523e252efcf5c381e69da753
+'GroupedSelection.raw_to_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.constructed_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.constructed_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.constructed_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+RawLines Exit: 0 Seconds: 4.53
+Omission Source SHA256 ba31069d72c45c21727584a9dcd88493de9a627017b85457728e8c1643976031
+'GroupedSelection.missing_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.missing_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.regression_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Omission Exit: 0 Seconds: 5.57
+Directions Source SHA256 6b5abde70793458c6601fb4eb815e2cb281be9424ad7ad602ae883ab1461c67a
+'GroupedSelection.independent_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.independent_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.training_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.independent_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.independent_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Directions Exit: 0 Seconds: 5.52
+RegressionLimit Source SHA256 1fc1045794b8f44c9817dc0130d29d6770b0cfebef25f3472b0916823a305bfe
+'GroupedSelection.regression_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.regression_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupedSelection.regression_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegressionLimit Exit: 0 Seconds: 3.73
+Total seconds: 201.07
+PASS - verified 30 files and 113 axiom lists

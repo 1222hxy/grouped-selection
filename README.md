@@ -6,14 +6,14 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25867590.svg)](https://doi.org/10.5281/zenodo.25867590)
 [![Concept DOI](https://img.shields.io/badge/All%20Versions-10.5281%2Fzenodo.25867589-222222)](https://doi.org/10.5281/zenodo.25867589)
-[![Lean 4.33.0](https://img.shields.io/badge/Lean%204.33.0-0%20sorry%20%7C%2014%20files-111111)](grouped-selection-lean-v4.zip)
+[![Lean 4.33.0](https://img.shields.io/badge/Lean%204.33.0-0%20sorry%20%7C%2051%20files-111111)](grouped-selection-lean-v6.zip)
 [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-444444)](https://creativecommons.org/licenses/by/4.0/)
 [![Code: MIT](https://img.shields.io/badge/Code%20%26%20Lean-MIT-111111)](LICENSE-CODE)
 
 [📄 English Preprint (PDF)](grouped-selection-preprint.pdf) ·
 [🇨🇳 中文导读](guide-zh.md) ·
 [🏛️ Zenodo Record](https://zenodo.org/records/25867590) ·
-[📦 Lean 4 Archive (v4)](grouped-selection-lean-v4.zip) ·
+[📦 Lean 4 Archive (v6)](grouped-selection-lean-v6.zip) ·
 [🔗 Companion Preprint: Normality Cost](https://doi.org/10.5281/zenodo.25867690)
 
 </div>
@@ -45,38 +45,34 @@ $$
   $$A_8(n) = \frac{1921}{1098\,n} + \frac{4649341}{401868\,n^2} + o(n^{-2}) \approx \frac{1.749545}{n} + \frac{11.569324}{n^2} + o(n^{-2}).$$
 - **Uniform finite-budget remainder ($d \ge 8,\ n \ge 100d$):**
   $$\left(\frac{27}{128}\right)^2 \frac{d^2}{n^2} \;\le\; A_d(n) - \frac{C_d}{n} \;\le\; 6\,\frac{d^2}{n^2}.$$
-- **Within-group leverage & sampling without replacement:** On independent directions whose squared row lengths are at most $\kappa_n = o(n)$ times their group mean (with or without replacement), $\lim_{n\to\infty}(n/\kappa_n) A_{d,\kappa_n}(n) = C_d$.
+- **Within-group leverage & sampling without replacement:** On independent directions whose squared row lengths are at most $\kappa_n = o(n)$ times their group mean (with repetition, or with distinct indices under the size conditions below), $\lim_{n\to\infty}(n/\kappa_n) A_{d,\kappa_n}(n) = C_d$.
+  For exactly $n$ distinct indices each group has size at least $n$. The same limit holds for prescribed sizes with $\min_i N_i/n\to\infty$, or for one to $n$ distinct rows with arbitrary positive sizes.
 - **Exact finite 1D regression formula (all $n \ge 1,\ \kappa \ge 1$):**
   $$A_{1,\kappa}(n) = \frac{2\kappa}{2n - 1 + \sqrt{(2n-1)^2 + 4\kappa(\kappa-1)}},$$
   generalizing the scalar mean constant $1/(2n-1)$ at $\kappa = 1$.
 
 ---
 
-## Verification & Evidence Scope
+## Verification and evidence
 
-We strictly separate machine-verified theorems from supplementary calculations and paper proofs:
+[Browse the Lean sources](lean-v6/) · [Read the Colab log](lean-v6/lean-check.txt) · [Run in Colab](https://colab.research.google.com/github/1222hxy/grouped-selection/blob/main/lean-v6/GroupedSelection-v6.ipynb)
 
-| Evidence Layer | Scope & Status |
-| :--- | :--- |
-| **Lean 4.33.0 (`v4` archive)** | **14 files, 124 axiom reports**, using only `[propext, Classical.choice, Quot.sound]`, **0 `sorry`**. Verifies `minimax_limit`, `main_theorem` ($d \ge 8$), `extreme_unique`, `second_lower`, `uniform_lower_mem`, `sample_limit`, `coeff_eight`, and `stable_choice`. |
-| **Python (`check.py`)** | Exact rational constants, exact DP for shifted symmetric binary instances ($d = 8,\ n = 80, 160, 320$), and 2,088 finite scalar regression tests. |
-| **Analytic proofs (awaiting independent review)** | Global second-order upper bound, uniform finite-budget upper bound, budget reservation, $\kappa$-bounded independent lines, selection without replacement, and the exact finite scalar formula. |
+The v6 archive contains **51 Lean files and 278 axiom reports**. All files passed Lean 4.33.0 on Colab CPU with warnings treated as errors. The reports list only `propext`, `Classical.choice` and `Quot.sound`. The [v4 archive](grouped-selection-lean-v4.zip) remains available as cited by the original preprint. The v6 proofs extend the verification scope described in that PDF.
 
-<details>
-<summary><b>Click to view all 8 Lean 4 entry points (<code>GroupedSelection</code> namespace)</b></summary>
+| Result | Lean entry points |
+|---|---|
+| Leading limit and exact formula for ordinary means | [`minimax_limit`, `main_theorem`](lean-v6/Minimax.lean), [`extreme_unique`](lean-v6/Uniqueness.lean) |
+| Global second-order expansion for fixed d ≥ 8 | [`second_order`, `second_order_eight`](lean-v6/GlobalSecond.lean) |
+| Budget reservation and uniform remainder | [`reserved_budget`](lean-v6/Reserved.lean), [`uniform_remainder`](lean-v6/Uniform.lean) |
+| Joint limit and the failure of exact periodicity | [`joint_limit`, `correction_not_periodic`](lean-v6/Joint.lean) |
+| Independent directions, training and full-data optima | [`independent_surjective`, `independent_fit`, `independent_optimum`](lean-v6/Directions.lean) |
+| Omitted groups under deterministic tie-breaking | [`regression_reduction`](lean-v6/Omission.lean) |
+| Bounded leverage with and without replacement | [`regression_limit`, `regression_prescribed`, `regression_closed_form`](lean-v6/RegressionLimit.lean) |
+| Exact finite scalar regression with repetition | [`scalar_regression_exact`](lean-v6/ScalarRegression.lean) |
 
-| Entry Point | File | Formalized Statement |
-| :--- | :--- | :--- |
-| `minimax_limit` | `Minimax.lean` | $N \cdot \mathrm{supInf}(\mathrm{dataFamily}\ d\ N) \to \mathrm{supInf}(\mathrm{continuousFamily}\ d)$ for every fixed $d \ge 1$ |
-| `main_theorem` | `Minimax.lean` | Exact closed-form limit $C_d$ for every fixed $d \ge 8$ |
-| `extreme_unique` | `Uniqueness.lean` | Unique continuous worst-case parameters ($x_i = a,\ w_i = 1/d$) for $d \ge 8$ |
-| `second_lower` | `Witness.lean` | General finite-sample second-order lower bound $B_d^{\mathrm{fin}} - \varepsilon$ for $d \ge 4$ |
-| `uniform_lower_mem` | `Witness.lean` | Explicit finite lower witness $C_d/N + (27/128)^2(d/N)^2$ for $d \ge 8,\ N \ge d$ |
-| `sample_limit` | `SharpExample.lean` | Complete two-sided second-order expansion for the specified shifted binary count model |
-| `coeff_eight` | `Second.lean` | Exact rational constants $\delta_8 = 1471/549$ and $B_8 = 4649341/401868$ |
-| `stable_choice` | `Stable.lean` | Adjacent active-count subset selection under convergence to the symmetric point |
+The [model definitions](lean-v6/RawLines.lean) use raw responses, nonzero row multipliers within each independent direction and positive total optimal loss. An omitted group's prediction can depend on the design, the selection counts and the observed responses. The scalar theorem also allows zero predictor entries if the column has positive squared norm.
 
-</details>
+The [Python checks](check.py) cover exact rational constants, dynamic programming for shifted symmetric binary examples and 2,088 finite scalar regression tests. The formal results concern the specified models. Exact distinct selection with arbitrary capacities and general dependent designs remain open.
 
 ---
 
@@ -88,14 +84,17 @@ Requires **Python 3.10+** (standard library only; keep assertions enabled, do no
 # Verify exact arithmetic, DP witnesses, and scalar checks
 python -B check.py
 
-# Audit Lean v4 LF-normalized SHA-256 hashes, axiom reports, and zero forbidden tokens
+# Audit v6 sources, embedded notebook, axiom reports and recorded hashes
+python -B verify_lean_v6.py
+
+# Check the historical v4 archive
 python -B verify_lean.py
 
 # Verify integrity of every delivered file against SHA256SUMS
 python -B verify_files.py
 ```
 
-- **Rebuild Lean 4 proofs from scratch:** Extract [`grouped-selection-lean-v4.zip`](grouped-selection-lean-v4.zip) and run `python verify.py` (requires `elan`/Git/network, pins Lean `4.33.0` & Mathlib `db584cd6`), or run `GroupedSelection-v4.ipynb` on Google Colab CPU.
+- **Rebuild Lean 4 proofs from scratch:** Extract [`grouped-selection-lean-v6.zip`](grouped-selection-lean-v6.zip) and run `python verify.py` (requires `elan`/Git/network, pins Lean `4.33.0` & Mathlib `db584cd6`), or run `GroupedSelection-v6.ipynb` on Google Colab CPU.
 - **Rebuild the PDF:** Run three passes in [`tex/`](tex/):
   ```sh
   pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
