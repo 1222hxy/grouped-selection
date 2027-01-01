@@ -5,10 +5,10 @@
 **Haokun Yang** · Beijing Normal-Hong Kong Baptist University · [`w630034106@mail.bnbu.edu.cn`](mailto:w630034106@mail.bnbu.edu.cn)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25867590.svg)](https://doi.org/10.5281/zenodo.25867590)
-[![Concept DOI](https://img.shields.io/badge/All%20Versions-10.5281%2Fzenodo.25867589-blue)](https://doi.org/10.5281/zenodo.25867589)
-[![Lean 4.33.0](https://img.shields.io/badge/Lean%204.33.0-0%20sorry%20%7C%2014%20files-4B32C3?logo=lean&logoColor=white)](grouped-selection-lean-v4.zip)
-[![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Code: MIT](https://img.shields.io/badge/Code%20%26%20Lean-MIT-green.svg)](LICENSE-CODE)
+[![Concept DOI](https://img.shields.io/badge/All%20Versions-10.5281%2Fzenodo.25867589-222222)](https://doi.org/10.5281/zenodo.25867589)
+[![Lean 4.33.0](https://img.shields.io/badge/Lean%204.33.0-0%20sorry%20%7C%2014%20files-111111)](grouped-selection-lean-v4.zip)
+[![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-444444)](https://creativecommons.org/licenses/by/4.0/)
+[![Code: MIT](https://img.shields.io/badge/Code%20%26%20Lean-MIT-111111)](LICENSE-CODE)
 
 [📄 English Preprint (PDF)](grouped-selection-preprint.pdf) ·
 [🇨🇳 中文导读](guide-zh.md) ·
@@ -19,6 +19,10 @@
 </div>
 
 ---
+
+![Grouped Least-Squares Data Selection Highlights](assets/grouped-selection-highlights.png)
+
+*Programmatically generated from exact rational formulas and DP witnesses: (A) eight-group minimax envelope and exact peak inside Borodow's prior interval; (B) exact mod-16 periodicity of $d(C_d - 27d/128)$; (C) second-order convergence at $d = 8$.*
 
 ## Overview
 
@@ -34,7 +38,7 @@ $$
 
 ### Headline Results
 
-- **Exact leading constant & uniqueness ($d \ge 8$):** Unequal group frequencies, unequal sizes, and arbitrary real labels cannot exceed the symmetric worst case; the continuous maximizing parameters are unique ($x_i = a$, $w_i = 1/d$). The correction to $27d/128$ is periodic in $d \bmod 16$.
+- **Exact leading constant & uniqueness ($d \ge 8$):** Unequal group frequencies, unequal sizes, and arbitrary real labels cannot exceed the symmetric worst case; the continuous maximizing parameters are unique ($x_i = a$, $w_i = 1/d$). The correction to $27d/128$ is periodic in $d\ \mathrm{mod}\ 16$.
 - **Second-order expansion (fixed $d \ge 8$):** For eight groups,
   $$A_8(n) = \frac{1921}{1098\,n} + \frac{4649341}{401868\,n^2} + o(n^{-2}) \approx \frac{1.749545}{n} + \frac{11.569324}{n^2} + o(n^{-2}).$$
 - **Uniform finite-budget remainder ($d \ge 8,\ n \ge 100d$):**
