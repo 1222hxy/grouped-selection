@@ -2,7 +2,7 @@
 
 **Haokun Yang** · Beijing Normal-Hong Kong Baptist University · [Email](mailto:w630034106@mail.bnbu.edu.cn)
 
-Research preprint · January 2027 · v1.0.0 · [English PDF](grouped-selection-preprint.pdf) · [中文导读](guide-zh.md) · [Lean 4 archive](grouped-selection-lean-v4.zip)
+Research preprint · January 2027 · v1.0.1 · [English PDF](grouped-selection-preprint.pdf) · [中文导读](guide-zh.md) · [Lean 4 archive](grouped-selection-lean-v4.zip)
 
 ## Results
 
@@ -47,6 +47,8 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 
 OpenAI tools assisted with mathematical derivations, literature searches, programming, checks and drafting. This preprint has not undergone independent peer review. No priority or journal acceptance is claimed.
 
-Please cite Haokun Yang, the title above, January 2027, version 1.0.0, and the [versioned release](https://github.com/1222hxy/grouped-selection/releases/tag/v1.0.0). The author's original code and formal proof code are [MIT licensed](LICENSE-CODE). The paper and scholarly prose are publicly readable with all rights reserved. See [rights by file type](RIGHTS.md).
+Please cite Haokun Yang, the title above, January 2027, version 1.0.1, and the [versioned release](https://github.com/1222hxy/grouped-selection/releases/tag/v1.0.1). The author's original code and formal proof code are [MIT licensed](LICENSE-CODE). The paper, figures and reading guides are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [rights by file type](RIGHTS.md).
 
 The [SHA-256 manifest](SHA256SUMS) covers every delivered file except the manifest itself. From the extracted directory run `python -B verify_files.py` or `sha256sum -c SHA256SUMS`.
+
+Version 1.0.1 updates licensing and release documentation only. The PDFs, proofs, code and results are unchanged from v1.0.0.

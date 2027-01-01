@@ -1,6 +1,6 @@
 # 分组最小二乘选样 · 英文预印本中文导读
 
-Haokun Yang · Beijing Normal-Hong Kong Baptist University · 2027 年 1 月 · v1.0.0 预印本，尚未经过独立同行评审。
+Haokun Yang · Beijing Normal-Hong Kong Baptist University · 2027 年 1 月 · v1.0.1 预印本，尚未经过独立同行评审。
 
 ## 先看八所学校
 
@@ -69,4 +69,4 @@ $$
 | `sample_limit`、`coeff_eight` | 指定二元计数问题的完整二阶展开，八组常数代入 |
 | `stable_choice` | 假定频率和权重收敛到对称点后，可选到两种相邻组数之一的连续方案 |
 
-定理 7 采用近最坏序列。每个预算下让实际目标离上确界至多 $n^{-3}$，放大 $n$ 倍后多出的 $n^{-2}$ 不影响所求系数。AI 工具辅助了推导、形式化、程序、文献检索和写作。本文不主张已确立优先权。论文保留版权，自有代码和 Lean 证明按 MIT 许可开放。
+定理 7 采用近最坏序列。每个预算下让实际目标离上确界至多 $n^{-3}$，放大 $n$ 倍后多出的 $n^{-2}$ 不影响所求系数。AI 工具辅助了推导、形式化、程序、文献检索和写作。本文不主张已确立优先权。论文、图表和导读按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权，自有代码和 Lean 证明按 MIT 许可开放。

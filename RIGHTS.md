@@ -1,9 +1,17 @@
 # Rights and permitted use
 
-Copyright © 2027 Haokun Yang.
+Copyright © 2027 Haokun Yang. Licensing update, version 1.0.1.
 
-The paper, its LaTeX text, figures, reading guides and other scholarly prose are publicly accessible. The author reserves all rights in those works. No Creative Commons license is granted. Redistribution or adaptation of the paper requires permission except as permitted by applicable law. Please cite the author, title and version when referencing the work.
+## Paper, figures and reading guides
 
-The MIT license in [LICENSE-CODE](LICENSE-CODE) covers the author's original software, verification scripts and formal proof code, including code distributed inside accompanying notebooks and archives. It does not extend to the manuscript or its typesetting sources. Third-party materials and dependencies retain their respective licenses.
+Haokun Yang licenses the original manuscript, its LaTeX text, original figures, reading guides and documentation under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). You may share and adapt this material, including commercially. Give appropriate credit, link to the license and indicate changes. See the [legal code](https://creativecommons.org/licenses/by/4.0/legalcode).
+
+Suggested attribution: Haokun Yang, *Sharp constants for data selection in grouped least squares*, January 2027, [v1.0.1](https://github.com/1222hxy/grouped-selection/releases/tag/v1.0.1), CC BY 4.0.
+
+## Software and formal proofs
+
+The [MIT license](LICENSE-CODE) applies to the author's original software, verification scripts and formal proof code, including code in the supplied notebooks and archives. Third-party materials and dependencies retain their respective licenses.
+
+The PDF and research results are unchanged from version 1.0.0. This release grants the permissions above for the corresponding material distributed here.
 
 Contact: w630034106@mail.bnbu.edu.cn
