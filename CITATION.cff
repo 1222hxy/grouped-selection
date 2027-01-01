@@ -9,6 +9,7 @@ authors:
     affiliation: "Beijing Normal-Hong Kong Baptist University"
     email: "w630034106@mail.bnbu.edu.cn"
 version: "1.0.1"
+doi: "10.5281/zenodo.25867590"
 date-released: 2027-01-01
 url: "https://github.com/1222hxy/grouped-selection/releases/tag/v1.0.1"
 preferred-citation:
@@ -19,4 +20,5 @@ preferred-citation:
     - family-names: "Yang"
       given-names: "Haokun"
   year: 2027
+  doi: "10.5281/zenodo.25867590"
   url: "https://github.com/1222hxy/grouped-selection/releases/tag/v1.0.1"
