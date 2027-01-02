@@ -49,7 +49,7 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{empty}
-\noindent{\color{sea}\sffamily\bfseries RESEARCH PREPRINT\hfill JANUARY 2027}\par
+\noindent{\color{sea}\sffamily\bfseries RESEARCH PREPRINT\hfill REVISED 2 JANUARY 2027}\par
 \vspace{4pt}\hrule height .65pt\relax\vspace{16pt}
 {\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont\noindent
 Sharp constants for data selection\\ in grouped least squares\par}
@@ -59,9 +59,9 @@ Sharp constants for data selection\\ in grouped least squares\par}
 \vspace{12pt}
 \noindent\textcolor{sea}{\sffamily\bfseries Abstract.}\enspace
 A selector sees all responses and chooses exactly $n$ observations to train a least-squares predictor on $d$ groups. How much worse can its loss on the original data be than that of a fit using every row?
-We prove that the worst relative excess loss, with repetition allowed, is asymptotic to $C_d/n$ for every fixed $d$. We identify $C_d$ by a continuous allocation problem and solve it explicitly for $d\ge8$. The maximizing instance balances two adjacent numbers of groups receiving a rare observation. The resulting correction to $27d/128$ depends on $d$ modulo $16$.
-For fixed $d\ge8$ we compute the coefficient of $n^{-2}$. We also bound the remainder after the leading term above and below at order $(d/n)^2$ uniformly for $d\ge8$ and $n\ge100d$.
-Two extensions change the training data available to the selector. On independent lines where the maximum squared row length in each group is at most $\kappa$ times its mean, the constant becomes $\kappa C_d$. This also holds without replacement in the worst case over groups of size at least $n$. Both results allow $\kappa=o(n)$ under normalization by $\kappa$. We give an exact finite formula for scalar regression.
+With repetition allowed, the worst relative excess loss is asymptotic to $C_d/n$ for every fixed $d$. We characterize $C_d$ by a continuous allocation problem and solve it for $d\ge8$. At the maximum, two optimal allocations differ by one in the number of groups receiving a rare observation. The coefficient of $1/d$ in the expansion of $C_d-27d/128$ has period $16$.
+For fixed $d\ge8$ we compute the coefficient of $n^{-2}$ in the loss. Uniformly for $d\ge8$ and $n\ge100d$, the remainder after $C_d/n$ is of order $(d/n)^2$.
+On independent lines, suppose the maximum squared row length in each group is at most $\kappa_n$ times its mean, with $1\le\kappa_n=o(n)$. The worst relative excess loss is then asymptotic to $\kappa_n C_d/n$. This also holds for $n$ distinct rows when every group has at least $n$ rows. We give the exact finite value for scalar regression with repetition. We formalize the main results in Lean~4.
 \par\medskip
 \noindent{\footnotesize\sffamily\color{sea} Keywords\quad empirical risk minimization\enspace / \enspace experimental design\enspace / \enspace dependent rounding}
 \section{Introduction}

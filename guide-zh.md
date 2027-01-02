@@ -1,6 +1,6 @@
 # 分组最小二乘选样 · 英文预印本中文导读
 
-Haokun Yang · Beijing Normal-Hong Kong Baptist University · 2027 年 1 月 · v1.0.1 预印本，尚未经过独立同行评审。
+Haokun Yang · Beijing Normal-Hong Kong Baptist University · [2027 年 1 月 2 日修订稿](grouped-selection-preprint.pdf)，尚未经过独立同行评审。
 
 ## 先看八所学校
 
@@ -59,7 +59,7 @@ $$
 
 1. **Lean 4 机检。** [v6 证明包](grouped-selection-lean-v6.zip) 包含 51 份源码、278 份公理报告和可直接[在 Colab 运行的笔记本](https://colab.research.google.com/github/1222hxy/grouped-selection/blob/main/lean-v6/GroupedSelection-v6.ipynb)。运行 `python -B verify_lean_v6.py` 可离线核对记录，解压后运行 `python -B verify.py` 可重新编译。
 2. **计算核验。** check.py 使用有理数核对常数，对指定网格做整数动态规划。一维的有限枚举包含浮点比较，只用于找错。
-3. **论文与机检范围。** 论文 PDF 记载的是当时的 v4 范围。后续形式化见 [v6 说明](lean-v6/README.md)。模 16 的周期性只属于渐近展开的首项系数，精确修正量在组数为 8 和 24 时不同。
+3. **论文与机检范围。** [修订稿第 16 页](grouped-selection-preprint.pdf#page=16)将主要结论对应到 15 个 Lean 声明，点击声明名可打开源码。模型和复验方法见 [v6 说明](lean-v6/README.md)。模 16 的周期性只属于渐近展开的首项系数，精确修正量在组数为 8 和 24 时不同。
 
 | Lean 入口 | 适用范围 |
 |---|---|

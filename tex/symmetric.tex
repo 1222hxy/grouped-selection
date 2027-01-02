@@ -69,8 +69,14 @@ For $d\ge8$ write $K=S_d$, $\al=27/128$, $m=j+1/2$ and $\beta=m-9d/16\in[-1/2,1/
 \begin{equation}\label{eq:period}
  K=\al d+\frac{7/18-2\beta^2/3}{d}+\frac1{16m}-\frac8{9d(12m^2+1)}.
 \end{equation}
-Thus the coefficient of $1/d$ in $K-\al d$ is $1/2-2\beta^2/3$ up to $O(1/d)$, with $\beta$ periodic modulo $16$. We will use the bounds
+Since $m=9d/16+\beta$, we have $d/(16m)=1/9+O(d^{-1})$. Write $\beta_d=\beta$ and $Q_d=d(K-\al d)$. Equation~\eqref{eq:period} yields
+\[
+ Q_d=\frac12-\frac23\beta_d^2+O(d^{-1}).
+\]
+The floor formula for $j$ gives $\beta_{d+16}=\beta_d$. The leading term has period $16$ and attains $1/2$ exactly when $d\equiv8\pmod{16}$. The exact correction $Q_d$ is not $16$-periodic. Indeed, substitution in~\eqref{eq:period} gives $Q_8=545/1098$ and $Q_{24}=4919/9846$.
+
+We will use the bounds
 \begin{equation}\label{eq:bounds}
  \al d+0.31/d<K<\al d+0.52/d,\quad 1.749<K\le0.219d .
 \end{equation}
-Indeed $m\ge4$ and $1/10\le d/(16m)\le1/8$. For $d=8$ use $K=1921/1098$ directly. We now prove that no unequal configuration exceeds $K$.
+Indeed $m\ge4$ and $1/10\le d/(16m)\le1/8$. For $d=8$ use $K=1921/1098$ directly. We now prove that no unequal configuration exceeds $K$, so $K=C_d$.

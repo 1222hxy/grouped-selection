@@ -12,6 +12,6 @@ Suggested attribution: Haokun Yang, *Sharp constants for data selection in group
 
 The [MIT license](LICENSE-CODE) applies to the author's original software, verification scripts and formal proof code, including code in the supplied notebooks and archives. Third-party materials and dependencies retain their respective licenses.
 
-The PDF and research results are unchanged from version 1.0.0. This release grants the permissions above for the corresponding material distributed here.
+The archived v1.0.1 release retained the PDF and results of v1.0.0. The repository now includes a revision dated 2 January 2027 with an updated verification guide and a clarification of the periodic term.
 
 Contact: w630034106@mail.bnbu.edu.cn

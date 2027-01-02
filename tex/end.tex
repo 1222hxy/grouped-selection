@@ -47,15 +47,51 @@ Average with weights $\lambda_P H_P$ and use convexity and monotonicity of $f$. 
 \end{proof}
 
 \clearpage
+\phantomsection\label{sec:verify}
+\addcontentsline{toc}{section}{Scope and verification}
 \section*{Scope and verification}
 \markboth{Scope and references}{}
-The proofs for independent directions use the ability to fit all represented group means simultaneously. They leave general dependent designs open. For distinct indices, the exact-budget case with arbitrary group capacities is also left open. The explicit formula in Theorem~\ref{thm:core} is stated for $d\ge8$. The variational limit applies to every positive dimension.
+\newcommand{\prooflink}[2]{\href{https://github.com/1222hxy/grouped-selection/blob/30f2c326ed5e5d1e51d900d8682d5ff7f6207dc1/lean-v6/#1.lean}{\texttt{#2}}}
+The \href{https://github.com/1222hxy/grouped-selection/tree/30f2c326ed5e5d1e51d900d8682d5ff7f6207dc1/lean-v6}{v6 proof archive} formalizes the main results in Lean~4.33.0. Each linked name below opens the source file for a declaration in the \texttt{GroupedSelection} namespace.
 
-\topic{Lean 4 verification}
-The version 4 archive for the indicator model records 14 compiled files and 124 axiom reports. Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} occur, with no admitted proofs. The entries \texttt{minimax\_limit} and \texttt{main\_theorem} establish the fixed-dimension limit and the formula for $d\ge8$. The entry \texttt{extreme\_unique} gives uniqueness in the continuous model. The entries \texttt{second\_lower} and \texttt{uniform\_lower\_mem} give lower bounds. The full expansion in \texttt{sample\_limit} concerns a specified binary count model. The entry \texttt{coeff\_eight} checks the constants, and \texttt{stable\_choice} produces a plan with one of two adjacent active counts under convergence to the symmetric point.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\textcolor{ink}{\sffamily\bfseries Result in this paper} & \textcolor{ink}{\sffamily\bfseries Lean declarations}\\
+\midrule
+Theorem~\ref{thm:core}. Limit and formula &
+\prooflink{Minimax}{minimax\_limit}, \prooflink{Minimax}{main\_theorem}\\
+Theorem~\ref{thm:rate}. Uniform bounds and joint limit &
+\prooflink{Uniform}{uniform\_remainder}, \prooflink{Joint}{joint\_limit}\\
+Proposition~\ref{prop:reserve}. Reservation and uniqueness &
+\prooflink{Reserved}{reserved\_budget}, \prooflink{Uniqueness}{extreme\_unique}\\
+Theorem~\ref{thm:second}. Second-order expansion &
+\prooflink{GlobalSecond}{second\_order}, \prooflink{GlobalSecond}{second\_order\_eight}\\
+Section~\ref{sec:lines}. Independent directions &
+\prooflink{Directions}{independent\_fit}, \prooflink{Directions}{independent\_optimum}\\
+Lemma~\ref{lem:omit}. Reduction to covered selections &
+\prooflink{Omission}{regression\_reduction}\\
+Theorems~\ref{thm:lines} and~\ref{thm:distinct}. Sampling rules &
+\prooflink{RegressionLimit}{regression\_limit}, \prooflink{RegressionLimit}{regression\_prescribed}\\
+Theorem~\ref{thm:scalar}. Finite scalar formula &
+\prooflink{ScalarRegression}{scalar\_regression\_exact}\\
+Equation~\eqref{eq:period}. The cases $d=8,24$ &
+\prooflink{Joint}{correction\_not\_periodic}\\
+\bottomrule
+\end{tabular*}
+\end{center}
 
-\topic{Scope of the checks}
-The Python checks use rational arithmetic and finite enumeration, with numerical tests for scalar regression. The general second-order upper bound, the uniform finite-budget upper bound, budget reservation, $\kappa$-bounded independent lines, sampling without replacement and the scalar finite formula remain analytic arguments outside the Lean archive.
+\topic{From data to the formal statements}
+For ordinary group means, the second-order theorem concerns the supremum over all data in~\eqref{eq:loss}. For independent directions, Lean represents a selection by row counts. A deterministic tie rule sees the design, counts and selected responses. The reduction to selections meeting every group preserves the worst value. This check concerns the unrestricted labels used for the lower bound in Theorem~\ref{thm:lines}. The scalar theorem also allows zero predictors when the column has positive squared norm.
+
+\topic{Sampling without replacement}
+For exactly $n$ distinct rows, the worst case in Theorem~\ref{thm:distinct} ranges over $N_i\ge n$. The prescribed-size limit assumes $n/N_i\to0$ for each group with $N_i\ge n$ eventually. For one to $n$ distinct rows, any positive sizes are allowed. General dependent designs and exact selection with arbitrary capacities remain open.
+
+\topic{Reproduction}
+Two passes on a Colab CPU compiled all 51 files with warnings treated as errors. No proofs were admitted. The \href{https://github.com/1222hxy/grouped-selection/blob/30f2c326ed5e5d1e51d900d8682d5ff7f6207dc1/lean-v6/lean-check.txt}{278 axiom reports} list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The \href{https://colab.research.google.com/github/1222hxy/grouped-selection/blob/30f2c326ed5e5d1e51d900d8682d5ff7f6207dc1/lean-v6/GroupedSelection-v6.ipynb}{Colab notebook} embeds the sources and pins Mathlib. The \href{https://github.com/1222hxy/grouped-selection/blob/30f2c326ed5e5d1e51d900d8682d5ff7f6207dc1/verify_lean_v6.py}{offline audit} compares the archived sources, notebook and reports without recompiling. Separate Python checks use rational arithmetic, finite enumeration and numerical scalar tests.
 
 \topic{AI-assisted research disclosure}
 OpenAI tools assisted with derivations, formalization, code, literature searches and writing. This preprint awaits independent peer review. No claim of priority is made.

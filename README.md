@@ -10,7 +10,7 @@
 [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-444444)](https://creativecommons.org/licenses/by/4.0/)
 [![Code: MIT](https://img.shields.io/badge/Code%20%26%20Lean-MIT-111111)](LICENSE-CODE)
 
-[📄 English Preprint (PDF)](grouped-selection-preprint.pdf) ·
+[📄 Revised preprint · 2 January 2027 (PDF)](grouped-selection-preprint.pdf) ·
 [🇨🇳 中文导读](guide-zh.md) ·
 [🏛️ Zenodo Record](https://zenodo.org/records/25867590) ·
 [📦 Lean 4 Archive (v6)](grouped-selection-lean-v6.zip) ·
@@ -57,7 +57,7 @@ $$
 
 [Browse the Lean sources](lean-v6/) · [Read the Colab log](lean-v6/lean-check.txt) · [Run in Colab](https://colab.research.google.com/github/1222hxy/grouped-selection/blob/main/lean-v6/GroupedSelection-v6.ipynb)
 
-The v6 archive contains **51 Lean files and 278 axiom reports**. All files passed Lean 4.33.0 on Colab CPU with warnings treated as errors. The reports list only `propext`, `Classical.choice` and `Quot.sound`. The [v4 archive](grouped-selection-lean-v4.zip) remains available as cited by the original preprint. The v6 proofs extend the verification scope described in that PDF.
+The v6 archive contains **51 Lean files and 278 axiom reports**. All files passed Lean 4.33.0 on Colab CPU with warnings treated as errors. The reports list only `propext`, `Classical.choice` and `Quot.sound`. Page 16 of the [revised preprint](grouped-selection-preprint.pdf#page=16) links the results to 15 Lean declarations. The [original preprint](https://github.com/1222hxy/grouped-selection/blob/v1.0.1/grouped-selection-preprint.pdf) described the [v4 archive](grouped-selection-lean-v4.zip). References to the earlier PDF in the v6 proof package concern that original edition.
 
 | Result | Lean entry points |
 |---|---|
@@ -103,6 +103,8 @@ python -B verify_files.py
 ---
 
 ## Citation
+
+The DOI below identifies the archived v1.0.1 release. To cite the revised PDF, include the revision date (2 January 2027) and the Git commit for the copy used.
 
 ```bibtex
 @misc{yang2027grouped,
